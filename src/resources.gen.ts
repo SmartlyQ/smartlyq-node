@@ -1042,6 +1042,106 @@ export class EditsResource {
   }
 }
 
+/** Funnels endpoints. */
+export class FunnelsResource {
+  constructor(private readonly _client: CoreClient) {}
+
+  /** List funnels `GET /funnels` */
+  list(query?: t.ListFunnelsData['query'], options?: RequestOptions): Promise<t.ListFunnelsResponses[keyof t.ListFunnelsResponses]> {
+    return this._client.request('GET', '/funnels', { query, options });
+  }
+
+  /** Create a funnel `POST /funnels` */
+  create(body: t.CreateFunnelData['body'], options?: RequestOptions): Promise<t.CreateFunnelResponses[keyof t.CreateFunnelResponses]> {
+    return this._client.request('POST', '/funnels', { body, options });
+  }
+
+  /** List funnel templates `GET /funnels/templates` */
+  listTemplates(options?: RequestOptions): Promise<t.ListFunnelTemplatesResponses[keyof t.ListFunnelTemplatesResponses]> {
+    return this._client.request('GET', '/funnels/templates', { options });
+  }
+
+  /** List forms to place on steps `GET /funnels/forms` */
+  listForms(options?: RequestOptions): Promise<t.ListFunnelFormsResponses[keyof t.ListFunnelFormsResponses]> {
+    return this._client.request('GET', '/funnels/forms', { options });
+  }
+
+  /** Get a funnel `GET /funnels/{hash}` */
+  get(hash: string, options?: RequestOptions): Promise<t.GetFunnelResponses[keyof t.GetFunnelResponses]> {
+    return this._client.request('GET', `/funnels/${encodeURIComponent(hash)}`, { options });
+  }
+
+  /** Update a funnel `PATCH /funnels/{hash}` */
+  update(hash: string, body: t.UpdateFunnelData['body'], options?: RequestOptions): Promise<t.UpdateFunnelResponses[keyof t.UpdateFunnelResponses]> {
+    return this._client.request('PATCH', `/funnels/${encodeURIComponent(hash)}`, { body, options });
+  }
+
+  /** Delete a funnel `DELETE /funnels/{hash}` */
+  delete(hash: string, options?: RequestOptions): Promise<t.DeleteFunnelResponses[keyof t.DeleteFunnelResponses]> {
+    return this._client.request('DELETE', `/funnels/${encodeURIComponent(hash)}`, { options });
+  }
+
+  /** Get the funnel's preview links `GET /funnels/{hash}/preview-link` */
+  getPreviewLink(hash: string, options?: RequestOptions): Promise<t.GetFunnelPreviewLinkResponses[keyof t.GetFunnelPreviewLinkResponses]> {
+    return this._client.request('GET', `/funnels/${encodeURIComponent(hash)}/preview-link`, { options });
+  }
+
+  /** List a funnel's steps `GET /funnels/{hash}/steps` */
+  listSteps(hash: string, options?: RequestOptions): Promise<t.ListFunnelStepsResponses[keyof t.ListFunnelStepsResponses]> {
+    return this._client.request('GET', `/funnels/${encodeURIComponent(hash)}/steps`, { options });
+  }
+
+  /** Add a step `POST /funnels/{hash}/steps` */
+  createStep(hash: string, body: t.CreateFunnelStepData['body'], options?: RequestOptions): Promise<t.CreateFunnelStepResponses[keyof t.CreateFunnelStepResponses]> {
+    return this._client.request('POST', `/funnels/${encodeURIComponent(hash)}/steps`, { body, options });
+  }
+
+  /** Reorder steps `POST /funnels/{hash}/steps/reorder` */
+  reorderSteps(hash: string, body: t.ReorderFunnelStepsData['body'], options?: RequestOptions): Promise<t.ReorderFunnelStepsResponses[keyof t.ReorderFunnelStepsResponses]> {
+    return this._client.request('POST', `/funnels/${encodeURIComponent(hash)}/steps/reorder`, { body, options });
+  }
+
+  /** Get a step `GET /funnels/{hash}/steps/{step_id}` */
+  getStep(hash: string, stepId: string, options?: RequestOptions): Promise<t.GetFunnelStepResponses[keyof t.GetFunnelStepResponses]> {
+    return this._client.request('GET', `/funnels/${encodeURIComponent(hash)}/steps/${encodeURIComponent(stepId)}`, { options });
+  }
+
+  /** Update a step `PATCH /funnels/{hash}/steps/{step_id}` */
+  updateStep(hash: string, stepId: string, body: t.UpdateFunnelStepData['body'], options?: RequestOptions): Promise<t.UpdateFunnelStepResponses[keyof t.UpdateFunnelStepResponses]> {
+    return this._client.request('PATCH', `/funnels/${encodeURIComponent(hash)}/steps/${encodeURIComponent(stepId)}`, { body, options });
+  }
+
+  /** Delete a step `DELETE /funnels/{hash}/steps/{step_id}` */
+  deleteStep(hash: string, stepId: string, options?: RequestOptions): Promise<t.DeleteFunnelStepResponses[keyof t.DeleteFunnelStepResponses]> {
+    return this._client.request('DELETE', `/funnels/${encodeURIComponent(hash)}/steps/${encodeURIComponent(stepId)}`, { options });
+  }
+
+  /** Set a step's page `PUT /funnels/{hash}/steps/{step_id}/content` */
+  setStepContent(hash: string, stepId: string, body: t.SetFunnelStepContentData['body'], options?: RequestOptions): Promise<t.SetFunnelStepContentResponses[keyof t.SetFunnelStepContentResponses]> {
+    return this._client.request('PUT', `/funnels/${encodeURIComponent(hash)}/steps/${encodeURIComponent(stepId)}/content`, { body, options });
+  }
+
+  /** Get funnel stats `GET /funnels/{hash}/stats` */
+  getStats(hash: string, query?: t.GetFunnelStatsData['query'], options?: RequestOptions): Promise<t.GetFunnelStatsResponses[keyof t.GetFunnelStatsResponses]> {
+    return this._client.request('GET', `/funnels/${encodeURIComponent(hash)}/stats`, { query, options });
+  }
+
+  /** List a step's versions `GET /funnels/{hash}/steps/{step_id}/versions` */
+  listStepVersions(hash: string, stepId: string, options?: RequestOptions): Promise<t.ListFunnelStepVersionsResponses[keyof t.ListFunnelStepVersionsResponses]> {
+    return this._client.request('GET', `/funnels/${encodeURIComponent(hash)}/steps/${encodeURIComponent(stepId)}/versions`, { options });
+  }
+
+  /** Restore a step version `POST /funnels/{hash}/steps/{step_id}/versions/{version_id}/restore` */
+  restoreStepVersion(hash: string, stepId: string, versionId: string, options?: RequestOptions): Promise<t.RestoreFunnelStepVersionResponses[keyof t.RestoreFunnelStepVersionResponses]> {
+    return this._client.request('POST', `/funnels/${encodeURIComponent(hash)}/steps/${encodeURIComponent(stepId)}/versions/${encodeURIComponent(versionId)}/restore`, { options });
+  }
+
+  /** Copy a funnel from page addresses `POST /funnels/copy-from-urls` */
+  copyFromUrls(body: t.CopyFunnelFromUrlsData['body'], options?: RequestOptions): Promise<t.CopyFunnelFromUrlsResponses[keyof t.CopyFunnelFromUrlsResponses]> {
+    return this._client.request('POST', '/funnels/copy-from-urls', { body, options });
+  }
+}
+
 /** Images endpoints. */
 export class ImagesResource {
   constructor(private readonly _client: CoreClient) {}
@@ -2012,6 +2112,91 @@ export class WebhooksResource {
   }
 }
 
+/** Websites endpoints. */
+export class WebsitesResource {
+  constructor(private readonly _client: CoreClient) {}
+
+  /** List websites `GET /websites` */
+  list(query?: t.ListWebsitesData['query'], options?: RequestOptions): Promise<t.ListWebsitesResponses[keyof t.ListWebsitesResponses]> {
+    return this._client.request('GET', '/websites', { query, options });
+  }
+
+  /** Create a website `POST /websites` */
+  create(body: t.CreateWebsiteData['body'], options?: RequestOptions): Promise<t.CreateWebsiteResponses[keyof t.CreateWebsiteResponses]> {
+    return this._client.request('POST', '/websites', { body, options });
+  }
+
+  /** List website templates `GET /websites/templates` */
+  listTemplates(options?: RequestOptions): Promise<t.ListWebsiteTemplatesResponses[keyof t.ListWebsiteTemplatesResponses]> {
+    return this._client.request('GET', '/websites/templates', { options });
+  }
+
+  /** List forms to place on pages `GET /websites/forms` */
+  listForms(options?: RequestOptions): Promise<t.ListWebsiteFormsResponses[keyof t.ListWebsiteFormsResponses]> {
+    return this._client.request('GET', '/websites/forms', { options });
+  }
+
+  /** Get a website `GET /websites/{hash}` */
+  get(hash: string, options?: RequestOptions): Promise<t.GetWebsiteResponses[keyof t.GetWebsiteResponses]> {
+    return this._client.request('GET', `/websites/${encodeURIComponent(hash)}`, { options });
+  }
+
+  /** Update a website `PATCH /websites/{hash}` */
+  update(hash: string, body: t.UpdateWebsiteData['body'], options?: RequestOptions): Promise<t.UpdateWebsiteResponses[keyof t.UpdateWebsiteResponses]> {
+    return this._client.request('PATCH', `/websites/${encodeURIComponent(hash)}`, { body, options });
+  }
+
+  /** Delete a website `DELETE /websites/{hash}` */
+  delete(hash: string, options?: RequestOptions): Promise<t.DeleteWebsiteResponses[keyof t.DeleteWebsiteResponses]> {
+    return this._client.request('DELETE', `/websites/${encodeURIComponent(hash)}`, { options });
+  }
+
+  /** Get the website's preview links `GET /websites/{hash}/preview-link` */
+  getPreviewLink(hash: string, options?: RequestOptions): Promise<t.GetWebsitePreviewLinkResponses[keyof t.GetWebsitePreviewLinkResponses]> {
+    return this._client.request('GET', `/websites/${encodeURIComponent(hash)}/preview-link`, { options });
+  }
+
+  /** List a website's pages `GET /websites/{hash}/pages` */
+  listPages(hash: string, options?: RequestOptions): Promise<t.ListWebsitePagesResponses[keyof t.ListWebsitePagesResponses]> {
+    return this._client.request('GET', `/websites/${encodeURIComponent(hash)}/pages`, { options });
+  }
+
+  /** Add a page `POST /websites/{hash}/pages` */
+  createPage(hash: string, body: t.CreateWebsitePageData['body'], options?: RequestOptions): Promise<t.CreateWebsitePageResponses[keyof t.CreateWebsitePageResponses]> {
+    return this._client.request('POST', `/websites/${encodeURIComponent(hash)}/pages`, { body, options });
+  }
+
+  /** Reorder pages `POST /websites/{hash}/pages/reorder` */
+  reorderPages(hash: string, body: t.ReorderWebsitePagesData['body'], options?: RequestOptions): Promise<t.ReorderWebsitePagesResponses[keyof t.ReorderWebsitePagesResponses]> {
+    return this._client.request('POST', `/websites/${encodeURIComponent(hash)}/pages/reorder`, { body, options });
+  }
+
+  /** Get a page `GET /websites/{hash}/pages/{page_id}` */
+  getPage(hash: string, pageId: string, options?: RequestOptions): Promise<t.GetWebsitePageResponses[keyof t.GetWebsitePageResponses]> {
+    return this._client.request('GET', `/websites/${encodeURIComponent(hash)}/pages/${encodeURIComponent(pageId)}`, { options });
+  }
+
+  /** Update a page `PATCH /websites/{hash}/pages/{page_id}` */
+  updatePage(hash: string, pageId: string, body: t.UpdateWebsitePageData['body'], options?: RequestOptions): Promise<t.UpdateWebsitePageResponses[keyof t.UpdateWebsitePageResponses]> {
+    return this._client.request('PATCH', `/websites/${encodeURIComponent(hash)}/pages/${encodeURIComponent(pageId)}`, { body, options });
+  }
+
+  /** Delete a page `DELETE /websites/{hash}/pages/{page_id}` */
+  deletePage(hash: string, pageId: string, options?: RequestOptions): Promise<t.DeleteWebsitePageResponses[keyof t.DeleteWebsitePageResponses]> {
+    return this._client.request('DELETE', `/websites/${encodeURIComponent(hash)}/pages/${encodeURIComponent(pageId)}`, { options });
+  }
+
+  /** Set a page's page `PUT /websites/{hash}/pages/{page_id}/content` */
+  setPageContent(hash: string, pageId: string, body: t.SetWebsitePageContentData['body'], options?: RequestOptions): Promise<t.SetWebsitePageContentResponses[keyof t.SetWebsitePageContentResponses]> {
+    return this._client.request('PUT', `/websites/${encodeURIComponent(hash)}/pages/${encodeURIComponent(pageId)}/content`, { body, options });
+  }
+
+  /** Make a page the home page `POST /websites/{hash}/pages/{page_id}/home` */
+  setHomePage(hash: string, pageId: string, options?: RequestOptions): Promise<t.SetWebsiteHomePageResponses[keyof t.SetWebsiteHomePageResponses]> {
+    return this._client.request('POST', `/websites/${encodeURIComponent(hash)}/pages/${encodeURIComponent(pageId)}/home`, { options });
+  }
+}
+
 /** WhatsApp endpoints. */
 export class WhatsAppResource {
   constructor(private readonly _client: CoreClient) {}
@@ -2279,6 +2464,7 @@ export function createResources(client: CoreClient) {
     crmTasks: new CrmTasksResource(client),
     messages: new MessagesResource(client),
     edits: new EditsResource(client),
+    funnels: new FunnelsResource(client),
     images: new ImagesResource(client),
     jobs: new JobsResource(client),
     logs: new LogsResource(client),
@@ -2292,6 +2478,7 @@ export function createResources(client: CoreClient) {
     urls: new UrlsResource(client),
     videos: new VideosResource(client),
     webhooks: new WebhooksResource(client),
+    websites: new WebsitesResource(client),
     whatsApp: new WhatsAppResource(client),
     workspaces: new WorkspacesResource(client),
   };

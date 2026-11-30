@@ -22070,6 +22070,1883 @@ export type ExportEditResponses = {
 
 export type ExportEditResponse = ExportEditResponses[keyof ExportEditResponses];
 
+export type ListFunnelsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * draft or published.
+         */
+        status?: 'draft' | 'published';
+        /**
+         * Search by name.
+         */
+        q?: string;
+        /**
+         * Page number (1-based).
+         */
+        page?: number;
+        /**
+         * Items per page.
+         */
+        per_page?: number;
+    };
+    url: '/funnels';
+};
+
+export type ListFunnelsErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+};
+
+export type ListFunnelsError = ListFunnelsErrors[keyof ListFunnelsErrors];
+
+export type ListFunnelsResponses = {
+    /**
+     * Funnels
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ListFunnelsResponse = ListFunnelsResponses[keyof ListFunnelsResponses];
+
+export type CreateFunnelData = {
+    body: {
+        name: string;
+        slug?: string;
+        template_id?: number;
+    };
+    path?: never;
+    query?: never;
+    url: '/funnels';
+};
+
+export type CreateFunnelErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+};
+
+export type CreateFunnelError = CreateFunnelErrors[keyof CreateFunnelErrors];
+
+export type CreateFunnelResponses = {
+    /**
+     * The new funnel
+     */
+    201: {
+        success?: true;
+        /**
+         * The funnel: hash, name, slug, status, custom_domain, theme (colors, fonts), steps, preview_url, made_through_api, not_yet_reviewed.
+         */
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type CreateFunnelResponse = CreateFunnelResponses[keyof CreateFunnelResponses];
+
+export type ListFunnelTemplatesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/funnels/templates';
+};
+
+export type ListFunnelTemplatesErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+};
+
+export type ListFunnelTemplatesError = ListFunnelTemplatesErrors[keyof ListFunnelTemplatesErrors];
+
+export type ListFunnelTemplatesResponses = {
+    /**
+     * Templates
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ListFunnelTemplatesResponse = ListFunnelTemplatesResponses[keyof ListFunnelTemplatesResponses];
+
+export type ListFunnelFormsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/funnels/forms';
+};
+
+export type ListFunnelFormsErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+};
+
+export type ListFunnelFormsError = ListFunnelFormsErrors[keyof ListFunnelFormsErrors];
+
+export type ListFunnelFormsResponses = {
+    /**
+     * Forms
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ListFunnelFormsResponse = ListFunnelFormsResponses[keyof ListFunnelFormsResponses];
+
+export type DeleteFunnelData = {
+    body?: never;
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/funnels/{hash}';
+};
+
+export type DeleteFunnelErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type DeleteFunnelError = DeleteFunnelErrors[keyof DeleteFunnelErrors];
+
+export type DeleteFunnelResponses = {
+    /**
+     * Deleted
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type DeleteFunnelResponse = DeleteFunnelResponses[keyof DeleteFunnelResponses];
+
+export type GetFunnelData = {
+    body?: never;
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/funnels/{hash}';
+};
+
+export type GetFunnelErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type GetFunnelError = GetFunnelErrors[keyof GetFunnelErrors];
+
+export type GetFunnelResponses = {
+    /**
+     * The funnel
+     */
+    200: {
+        success?: true;
+        /**
+         * The funnel: hash, name, slug, status, custom_domain, theme (colors, fonts), steps, preview_url, made_through_api, not_yet_reviewed.
+         */
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetFunnelResponse = GetFunnelResponses[keyof GetFunnelResponses];
+
+export type UpdateFunnelData = {
+    body: {
+        name?: string;
+        slug?: string;
+        /**
+         * Colours and fonts only.
+         */
+        theme?: {
+            /**
+             * Theme colour name (primary, secondary, accent, text, muted, background, surface, border, success, warning, danger) to a hex colour such as #2563eb.
+             */
+            colors?: {
+                [key: string]: string;
+            };
+            /**
+             * Google Fonts family names.
+             */
+            fonts?: {
+                heading?: string;
+                body?: string;
+            };
+        };
+    };
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/funnels/{hash}';
+};
+
+export type UpdateFunnelErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type UpdateFunnelError = UpdateFunnelErrors[keyof UpdateFunnelErrors];
+
+export type UpdateFunnelResponses = {
+    /**
+     * The funnel
+     */
+    200: {
+        success?: true;
+        /**
+         * The funnel: hash, name, slug, status, custom_domain, theme (colors, fonts), steps, preview_url, made_through_api, not_yet_reviewed.
+         */
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type UpdateFunnelResponse = UpdateFunnelResponses[keyof UpdateFunnelResponses];
+
+export type GetFunnelPreviewLinkData = {
+    body?: never;
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/funnels/{hash}/preview-link';
+};
+
+export type GetFunnelPreviewLinkErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type GetFunnelPreviewLinkError = GetFunnelPreviewLinkErrors[keyof GetFunnelPreviewLinkErrors];
+
+export type GetFunnelPreviewLinkResponses = {
+    /**
+     * Preview links
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetFunnelPreviewLinkResponse = GetFunnelPreviewLinkResponses[keyof GetFunnelPreviewLinkResponses];
+
+export type ListFunnelStepsData = {
+    body?: never;
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/funnels/{hash}/steps';
+};
+
+export type ListFunnelStepsErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type ListFunnelStepsError = ListFunnelStepsErrors[keyof ListFunnelStepsErrors];
+
+export type ListFunnelStepsResponses = {
+    /**
+     * Steps
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ListFunnelStepsResponse = ListFunnelStepsResponses[keyof ListFunnelStepsResponses];
+
+export type CreateFunnelStepData = {
+    body: {
+        title: string;
+        slug?: string;
+        /**
+         * One of optin, sales, upsell, downsell, thank_you, webinar, calendar, vsl, order, application, custom.
+         */
+        type?: string;
+        /**
+         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out, custom code is removed, and order forms stay without a product.
+         */
+        html?: string;
+        /**
+         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
+         */
+        url?: string;
+    };
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/funnels/{hash}/steps';
+};
+
+export type CreateFunnelStepErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+};
+
+export type CreateFunnelStepError = CreateFunnelStepErrors[keyof CreateFunnelStepErrors];
+
+export type CreateFunnelStepResponses = {
+    /**
+     * The new step, with report and notes when a page was sent
+     */
+    201: {
+        success?: true;
+        /**
+         * A step: id, title, slug, type, position, next_step_id and preview_url (the lasting preview link).
+         */
+        data?: {
+            /**
+             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
+             */
+            report?: {
+                [key: string]: number;
+            };
+            /**
+             * Plain-language notes for the person: forms left out, order forms that need a product, that nothing is published.
+             */
+            notes?: Array<string>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type CreateFunnelStepResponse = CreateFunnelStepResponses[keyof CreateFunnelStepResponses];
+
+export type ReorderFunnelStepsData = {
+    body: {
+        step_ids: Array<number>;
+    };
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/funnels/{hash}/steps/reorder';
+};
+
+export type ReorderFunnelStepsErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type ReorderFunnelStepsError = ReorderFunnelStepsErrors[keyof ReorderFunnelStepsErrors];
+
+export type ReorderFunnelStepsResponses = {
+    /**
+     * Steps
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ReorderFunnelStepsResponse = ReorderFunnelStepsResponses[keyof ReorderFunnelStepsResponses];
+
+export type DeleteFunnelStepData = {
+    body?: never;
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+        /**
+         * The step id (from GET /funnels/{hash}/steps).
+         */
+        step_id: number;
+    };
+    query?: never;
+    url: '/funnels/{hash}/steps/{step_id}';
+};
+
+export type DeleteFunnelStepErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type DeleteFunnelStepError = DeleteFunnelStepErrors[keyof DeleteFunnelStepErrors];
+
+export type DeleteFunnelStepResponses = {
+    /**
+     * Deleted
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type DeleteFunnelStepResponse = DeleteFunnelStepResponses[keyof DeleteFunnelStepResponses];
+
+export type GetFunnelStepData = {
+    body?: never;
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+        /**
+         * The step id (from GET /funnels/{hash}/steps).
+         */
+        step_id: number;
+    };
+    query?: never;
+    url: '/funnels/{hash}/steps/{step_id}';
+};
+
+export type GetFunnelStepErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type GetFunnelStepError = GetFunnelStepErrors[keyof GetFunnelStepErrors];
+
+export type GetFunnelStepResponses = {
+    /**
+     * The step
+     */
+    200: {
+        success?: true;
+        /**
+         * A step: id, title, slug, type, position, next_step_id and preview_url (the lasting preview link).
+         */
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetFunnelStepResponse = GetFunnelStepResponses[keyof GetFunnelStepResponses];
+
+export type UpdateFunnelStepData = {
+    body: {
+        title?: string;
+        slug?: string;
+        type?: string;
+        next_step_id?: number;
+    };
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+        /**
+         * The step id (from GET /funnels/{hash}/steps).
+         */
+        step_id: number;
+    };
+    query?: never;
+    url: '/funnels/{hash}/steps/{step_id}';
+};
+
+export type UpdateFunnelStepErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type UpdateFunnelStepError = UpdateFunnelStepErrors[keyof UpdateFunnelStepErrors];
+
+export type UpdateFunnelStepResponses = {
+    /**
+     * The step
+     */
+    200: {
+        success?: true;
+        /**
+         * A step: id, title, slug, type, position, next_step_id and preview_url (the lasting preview link).
+         */
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type UpdateFunnelStepResponse = UpdateFunnelStepResponses[keyof UpdateFunnelStepResponses];
+
+export type SetFunnelStepContentData = {
+    body: {
+        /**
+         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out, custom code is removed, and order forms stay without a product.
+         */
+        html?: string;
+        /**
+         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
+         */
+        url?: string;
+    };
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+        /**
+         * The step id (from GET /funnels/{hash}/steps).
+         */
+        step_id: number;
+    };
+    query?: never;
+    url: '/funnels/{hash}/steps/{step_id}/content';
+};
+
+export type SetFunnelStepContentErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+};
+
+export type SetFunnelStepContentError = SetFunnelStepContentErrors[keyof SetFunnelStepContentErrors];
+
+export type SetFunnelStepContentResponses = {
+    /**
+     * The step with report and notes
+     */
+    200: {
+        success?: true;
+        /**
+         * A step: id, title, slug, type, position, next_step_id and preview_url (the lasting preview link).
+         */
+        data?: {
+            /**
+             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
+             */
+            report?: {
+                [key: string]: number;
+            };
+            /**
+             * Plain-language notes for the person: forms left out, order forms that need a product, that nothing is published.
+             */
+            notes?: Array<string>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type SetFunnelStepContentResponse = SetFunnelStepContentResponses[keyof SetFunnelStepContentResponses];
+
+export type GetFunnelStatsData = {
+    body?: never;
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+    };
+    query?: {
+        /**
+         * last_7_days, last_30_days (default) or last_90_days.
+         */
+        range?: 'last_7_days' | 'last_30_days' | 'last_90_days';
+    };
+    url: '/funnels/{hash}/stats';
+};
+
+export type GetFunnelStatsErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type GetFunnelStatsError = GetFunnelStatsErrors[keyof GetFunnelStatsErrors];
+
+export type GetFunnelStatsResponses = {
+    /**
+     * Stats
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetFunnelStatsResponse = GetFunnelStatsResponses[keyof GetFunnelStatsResponses];
+
+export type ListFunnelStepVersionsData = {
+    body?: never;
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+        /**
+         * The step id (from GET /funnels/{hash}/steps).
+         */
+        step_id: number;
+    };
+    query?: never;
+    url: '/funnels/{hash}/steps/{step_id}/versions';
+};
+
+export type ListFunnelStepVersionsErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type ListFunnelStepVersionsError = ListFunnelStepVersionsErrors[keyof ListFunnelStepVersionsErrors];
+
+export type ListFunnelStepVersionsResponses = {
+    /**
+     * Versions
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ListFunnelStepVersionsResponse = ListFunnelStepVersionsResponses[keyof ListFunnelStepVersionsResponses];
+
+export type RestoreFunnelStepVersionData = {
+    body?: never;
+    path: {
+        /**
+         * The funnel's hash (from GET /funnels).
+         */
+        hash: string;
+        /**
+         * The step id (from GET /funnels/{hash}/steps).
+         */
+        step_id: number;
+        /**
+         * The version id from GET .../versions.
+         */
+        version_id: number;
+    };
+    query?: never;
+    url: '/funnels/{hash}/steps/{step_id}/versions/{version_id}/restore';
+};
+
+export type RestoreFunnelStepVersionErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+};
+
+export type RestoreFunnelStepVersionError = RestoreFunnelStepVersionErrors[keyof RestoreFunnelStepVersionErrors];
+
+export type RestoreFunnelStepVersionResponses = {
+    /**
+     * Restored
+     */
+    200: {
+        success?: true;
+        /**
+         * A step: id, title, slug, type, position, next_step_id and preview_url (the lasting preview link).
+         */
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type RestoreFunnelStepVersionResponse = RestoreFunnelStepVersionResponses[keyof RestoreFunnelStepVersionResponses];
+
+export type ListWebsitesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * draft or published.
+         */
+        status?: 'draft' | 'published';
+        /**
+         * Search by name.
+         */
+        q?: string;
+        /**
+         * Page number (1-based).
+         */
+        page?: number;
+        /**
+         * Items per page.
+         */
+        per_page?: number;
+    };
+    url: '/websites';
+};
+
+export type ListWebsitesErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+};
+
+export type ListWebsitesError = ListWebsitesErrors[keyof ListWebsitesErrors];
+
+export type ListWebsitesResponses = {
+    /**
+     * Websites
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ListWebsitesResponse = ListWebsitesResponses[keyof ListWebsitesResponses];
+
+export type CreateWebsiteData = {
+    body: {
+        name: string;
+        slug?: string;
+        template_id?: number;
+    };
+    path?: never;
+    query?: never;
+    url: '/websites';
+};
+
+export type CreateWebsiteErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+};
+
+export type CreateWebsiteError = CreateWebsiteErrors[keyof CreateWebsiteErrors];
+
+export type CreateWebsiteResponses = {
+    /**
+     * The new website
+     */
+    201: {
+        success?: true;
+        /**
+         * The website: hash, name, slug, status, custom_domain, theme (colors, fonts), pages, preview_url, made_through_api, not_yet_reviewed.
+         */
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type CreateWebsiteResponse = CreateWebsiteResponses[keyof CreateWebsiteResponses];
+
+export type ListWebsiteTemplatesData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/websites/templates';
+};
+
+export type ListWebsiteTemplatesErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+};
+
+export type ListWebsiteTemplatesError = ListWebsiteTemplatesErrors[keyof ListWebsiteTemplatesErrors];
+
+export type ListWebsiteTemplatesResponses = {
+    /**
+     * Templates
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ListWebsiteTemplatesResponse = ListWebsiteTemplatesResponses[keyof ListWebsiteTemplatesResponses];
+
+export type ListWebsiteFormsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/websites/forms';
+};
+
+export type ListWebsiteFormsErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+};
+
+export type ListWebsiteFormsError = ListWebsiteFormsErrors[keyof ListWebsiteFormsErrors];
+
+export type ListWebsiteFormsResponses = {
+    /**
+     * Forms
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ListWebsiteFormsResponse = ListWebsiteFormsResponses[keyof ListWebsiteFormsResponses];
+
+export type DeleteWebsiteData = {
+    body?: never;
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/websites/{hash}';
+};
+
+export type DeleteWebsiteErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type DeleteWebsiteError = DeleteWebsiteErrors[keyof DeleteWebsiteErrors];
+
+export type DeleteWebsiteResponses = {
+    /**
+     * Deleted
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type DeleteWebsiteResponse = DeleteWebsiteResponses[keyof DeleteWebsiteResponses];
+
+export type GetWebsiteData = {
+    body?: never;
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/websites/{hash}';
+};
+
+export type GetWebsiteErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type GetWebsiteError = GetWebsiteErrors[keyof GetWebsiteErrors];
+
+export type GetWebsiteResponses = {
+    /**
+     * The website
+     */
+    200: {
+        success?: true;
+        /**
+         * The website: hash, name, slug, status, custom_domain, theme (colors, fonts), pages, preview_url, made_through_api, not_yet_reviewed.
+         */
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetWebsiteResponse = GetWebsiteResponses[keyof GetWebsiteResponses];
+
+export type UpdateWebsiteData = {
+    body: {
+        name?: string;
+        slug?: string;
+        /**
+         * Colours and fonts only.
+         */
+        theme?: {
+            /**
+             * Theme colour name (primary, secondary, accent, text, muted, background, surface, border, success, warning, danger) to a hex colour such as #2563eb.
+             */
+            colors?: {
+                [key: string]: string;
+            };
+            /**
+             * Google Fonts family names.
+             */
+            fonts?: {
+                heading?: string;
+                body?: string;
+            };
+        };
+    };
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/websites/{hash}';
+};
+
+export type UpdateWebsiteErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type UpdateWebsiteError = UpdateWebsiteErrors[keyof UpdateWebsiteErrors];
+
+export type UpdateWebsiteResponses = {
+    /**
+     * The website
+     */
+    200: {
+        success?: true;
+        /**
+         * The website: hash, name, slug, status, custom_domain, theme (colors, fonts), pages, preview_url, made_through_api, not_yet_reviewed.
+         */
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type UpdateWebsiteResponse = UpdateWebsiteResponses[keyof UpdateWebsiteResponses];
+
+export type GetWebsitePreviewLinkData = {
+    body?: never;
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/websites/{hash}/preview-link';
+};
+
+export type GetWebsitePreviewLinkErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type GetWebsitePreviewLinkError = GetWebsitePreviewLinkErrors[keyof GetWebsitePreviewLinkErrors];
+
+export type GetWebsitePreviewLinkResponses = {
+    /**
+     * Preview links
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetWebsitePreviewLinkResponse = GetWebsitePreviewLinkResponses[keyof GetWebsitePreviewLinkResponses];
+
+export type ListWebsitePagesData = {
+    body?: never;
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/websites/{hash}/pages';
+};
+
+export type ListWebsitePagesErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type ListWebsitePagesError = ListWebsitePagesErrors[keyof ListWebsitePagesErrors];
+
+export type ListWebsitePagesResponses = {
+    /**
+     * Pages
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ListWebsitePagesResponse = ListWebsitePagesResponses[keyof ListWebsitePagesResponses];
+
+export type CreateWebsitePageData = {
+    body: {
+        title: string;
+        path?: string;
+        /**
+         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out, custom code is removed, and order forms stay without a product.
+         */
+        html?: string;
+        /**
+         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
+         */
+        url?: string;
+    };
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/websites/{hash}/pages';
+};
+
+export type CreateWebsitePageErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+};
+
+export type CreateWebsitePageError = CreateWebsitePageErrors[keyof CreateWebsitePageErrors];
+
+export type CreateWebsitePageResponses = {
+    /**
+     * The new page, with report and notes when a page was sent
+     */
+    201: {
+        success?: true;
+        /**
+         * A page: id, title, path, is_home, position and preview_url (the lasting preview link).
+         */
+        data?: {
+            /**
+             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
+             */
+            report?: {
+                [key: string]: number;
+            };
+            /**
+             * Plain-language notes for the person: forms left out, order forms that need a product, that nothing is published.
+             */
+            notes?: Array<string>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type CreateWebsitePageResponse = CreateWebsitePageResponses[keyof CreateWebsitePageResponses];
+
+export type ReorderWebsitePagesData = {
+    body: {
+        page_ids: Array<number>;
+    };
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+    };
+    query?: never;
+    url: '/websites/{hash}/pages/reorder';
+};
+
+export type ReorderWebsitePagesErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type ReorderWebsitePagesError = ReorderWebsitePagesErrors[keyof ReorderWebsitePagesErrors];
+
+export type ReorderWebsitePagesResponses = {
+    /**
+     * Pages
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ReorderWebsitePagesResponse = ReorderWebsitePagesResponses[keyof ReorderWebsitePagesResponses];
+
+export type DeleteWebsitePageData = {
+    body?: never;
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+        /**
+         * The page id (from GET /websites/{hash}/pages).
+         */
+        page_id: number;
+    };
+    query?: never;
+    url: '/websites/{hash}/pages/{page_id}';
+};
+
+export type DeleteWebsitePageErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type DeleteWebsitePageError = DeleteWebsitePageErrors[keyof DeleteWebsitePageErrors];
+
+export type DeleteWebsitePageResponses = {
+    /**
+     * Deleted
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type DeleteWebsitePageResponse = DeleteWebsitePageResponses[keyof DeleteWebsitePageResponses];
+
+export type GetWebsitePageData = {
+    body?: never;
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+        /**
+         * The page id (from GET /websites/{hash}/pages).
+         */
+        page_id: number;
+    };
+    query?: never;
+    url: '/websites/{hash}/pages/{page_id}';
+};
+
+export type GetWebsitePageErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type GetWebsitePageError = GetWebsitePageErrors[keyof GetWebsitePageErrors];
+
+export type GetWebsitePageResponses = {
+    /**
+     * The page
+     */
+    200: {
+        success?: true;
+        /**
+         * A page: id, title, path, is_home, position and preview_url (the lasting preview link).
+         */
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetWebsitePageResponse = GetWebsitePageResponses[keyof GetWebsitePageResponses];
+
+export type UpdateWebsitePageData = {
+    body: {
+        title?: string;
+        path?: string;
+    };
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+        /**
+         * The page id (from GET /websites/{hash}/pages).
+         */
+        page_id: number;
+    };
+    query?: never;
+    url: '/websites/{hash}/pages/{page_id}';
+};
+
+export type UpdateWebsitePageErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type UpdateWebsitePageError = UpdateWebsitePageErrors[keyof UpdateWebsitePageErrors];
+
+export type UpdateWebsitePageResponses = {
+    /**
+     * The page
+     */
+    200: {
+        success?: true;
+        /**
+         * A page: id, title, path, is_home, position and preview_url (the lasting preview link).
+         */
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type UpdateWebsitePageResponse = UpdateWebsitePageResponses[keyof UpdateWebsitePageResponses];
+
+export type SetWebsitePageContentData = {
+    body: {
+        /**
+         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out, custom code is removed, and order forms stay without a product.
+         */
+        html?: string;
+        /**
+         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
+         */
+        url?: string;
+    };
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+        /**
+         * The page id (from GET /websites/{hash}/pages).
+         */
+        page_id: number;
+    };
+    query?: never;
+    url: '/websites/{hash}/pages/{page_id}/content';
+};
+
+export type SetWebsitePageContentErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+};
+
+export type SetWebsitePageContentError = SetWebsitePageContentErrors[keyof SetWebsitePageContentErrors];
+
+export type SetWebsitePageContentResponses = {
+    /**
+     * The page with report and notes
+     */
+    200: {
+        success?: true;
+        /**
+         * A page: id, title, path, is_home, position and preview_url (the lasting preview link).
+         */
+        data?: {
+            /**
+             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
+             */
+            report?: {
+                [key: string]: number;
+            };
+            /**
+             * Plain-language notes for the person: forms left out, order forms that need a product, that nothing is published.
+             */
+            notes?: Array<string>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type SetWebsitePageContentResponse = SetWebsitePageContentResponses[keyof SetWebsitePageContentResponses];
+
+export type SetWebsiteHomePageData = {
+    body?: never;
+    path: {
+        /**
+         * The website's hash (from GET /websites).
+         */
+        hash: string;
+        /**
+         * The page id (from GET /websites/{hash}/pages).
+         */
+        page_id: number;
+    };
+    query?: never;
+    url: '/websites/{hash}/pages/{page_id}/home';
+};
+
+export type SetWebsiteHomePageErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type SetWebsiteHomePageError = SetWebsiteHomePageErrors[keyof SetWebsiteHomePageErrors];
+
+export type SetWebsiteHomePageResponses = {
+    /**
+     * Pages
+     */
+    200: {
+        success?: true;
+        data?: {
+            [key: string]: unknown;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type SetWebsiteHomePageResponse = SetWebsiteHomePageResponses[keyof SetWebsiteHomePageResponses];
+
+export type CopyFunnelFromUrlsData = {
+    body: {
+        /**
+         * Funnel name.
+         */
+        name: string;
+        /**
+         * Public page addresses in funnel order: the first page first, the thank-you page last.
+         */
+        urls: Array<string>;
+    };
+    path?: never;
+    query?: never;
+    url: '/funnels/copy-from-urls';
+};
+
+export type CopyFunnelFromUrlsErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+};
+
+export type CopyFunnelFromUrlsError = CopyFunnelFromUrlsErrors[keyof CopyFunnelFromUrlsErrors];
+
+export type CopyFunnelFromUrlsResponses = {
+    /**
+     * The new funnel and, per step, its guessed type
+     */
+    201: {
+        success?: true;
+        data?: {
+            funnel?: {
+                [key: string]: unknown;
+            };
+            steps?: Array<{
+                step_id?: number;
+                url?: string;
+                title?: string;
+                type?: 'optin' | 'sales' | 'upsell' | 'downsell' | 'thank_you' | 'webinar' | 'calendar' | 'vsl' | 'order' | 'application' | 'custom';
+                /**
+                 * 0 to 1.
+                 */
+                confidence?: number;
+                /**
+                 * The words that decided the type.
+                 */
+                reasons?: Array<string>;
+                /**
+                 * to_next, decline, to_copied_page, left_alone, decline_text_links (text links that read like a decline, to check in the builder).
+                 */
+                buttons?: {
+                    [key: string]: unknown;
+                };
+                /**
+                 * An order step: attach the product and price in the app.
+                 */
+                needs_product?: boolean;
+                preview_url?: string;
+                report?: {
+                    [key: string]: number;
+                };
+            }>;
+            not_copied?: Array<{
+                url?: string;
+                reason?: string;
+            }>;
+            notes?: Array<string>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type CopyFunnelFromUrlsResponse = CopyFunnelFromUrlsResponses[keyof CopyFunnelFromUrlsResponses];
+
 export type ClientOptions = {
     baseUrl: 'https://api.smartlyq.com/v1' | (string & {});
 };

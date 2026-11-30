@@ -1372,6 +1372,141 @@ describe('edits', () => {
   });
 });
 
+describe('funnels', () => {
+  it('funnels.list -> GET /funnels', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.list();
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels');
+  });
+
+  it('funnels.create -> POST /funnels', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.create({} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/funnels');
+  });
+
+  it('funnels.listTemplates -> GET /funnels/templates', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.listTemplates();
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/templates');
+  });
+
+  it('funnels.listForms -> GET /funnels/forms', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.listForms();
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/forms');
+  });
+
+  it('funnels.get -> GET /funnels/{hash}', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.get('test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id');
+  });
+
+  it('funnels.update -> PATCH /funnels/{hash}', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.update('test-id', {} as never);
+    expect(calls[0].method).toBe('PATCH');
+    expect(calls[0].path).toBe('/funnels/test-id');
+  });
+
+  it('funnels.delete -> DELETE /funnels/{hash}', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.delete('test-id');
+    expect(calls[0].method).toBe('DELETE');
+    expect(calls[0].path).toBe('/funnels/test-id');
+  });
+
+  it('funnels.getPreviewLink -> GET /funnels/{hash}/preview-link', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.getPreviewLink('test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id/preview-link');
+  });
+
+  it('funnels.listSteps -> GET /funnels/{hash}/steps', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.listSteps('test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id/steps');
+  });
+
+  it('funnels.createStep -> POST /funnels/{hash}/steps', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.createStep('test-id', {} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/funnels/test-id/steps');
+  });
+
+  it('funnels.reorderSteps -> POST /funnels/{hash}/steps/reorder', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.reorderSteps('test-id', {} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/reorder');
+  });
+
+  it('funnels.getStep -> GET /funnels/{hash}/steps/{step_id}', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.getStep('test-id', 'test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id');
+  });
+
+  it('funnels.updateStep -> PATCH /funnels/{hash}/steps/{step_id}', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.updateStep('test-id', 'test-id', {} as never);
+    expect(calls[0].method).toBe('PATCH');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id');
+  });
+
+  it('funnels.deleteStep -> DELETE /funnels/{hash}/steps/{step_id}', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.deleteStep('test-id', 'test-id');
+    expect(calls[0].method).toBe('DELETE');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id');
+  });
+
+  it('funnels.setStepContent -> PUT /funnels/{hash}/steps/{step_id}/content', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.setStepContent('test-id', 'test-id', {} as never);
+    expect(calls[0].method).toBe('PUT');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id/content');
+  });
+
+  it('funnels.getStats -> GET /funnels/{hash}/stats', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.getStats('test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id/stats');
+  });
+
+  it('funnels.listStepVersions -> GET /funnels/{hash}/steps/{step_id}/versions', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.listStepVersions('test-id', 'test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id/versions');
+  });
+
+  it('funnels.restoreStepVersion -> POST /funnels/{hash}/steps/{step_id}/versions/{version_id}/restore', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.restoreStepVersion('test-id', 'test-id', 'test-id');
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/funnels/test-id/steps/test-id/versions/test-id/restore');
+  });
+
+  it('funnels.copyFromUrls -> POST /funnels/copy-from-urls', async () => {
+    const { client, calls } = mockClient();
+    await client.funnels.copyFromUrls({} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/funnels/copy-from-urls');
+  });
+});
+
 describe('images', () => {
   it('images.generate -> POST /images/generate', async () => {
     const { client, calls } = mockClient();
@@ -2662,6 +2797,120 @@ describe('webhooks', () => {
     await client.webhooks.replayDelivery('test-id');
     expect(calls[0].method).toBe('POST');
     expect(calls[0].path).toBe('/webhooks/deliveries/test-id/replay');
+  });
+});
+
+describe('websites', () => {
+  it('websites.list -> GET /websites', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.list();
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites');
+  });
+
+  it('websites.create -> POST /websites', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.create({} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/websites');
+  });
+
+  it('websites.listTemplates -> GET /websites/templates', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.listTemplates();
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/templates');
+  });
+
+  it('websites.listForms -> GET /websites/forms', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.listForms();
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/forms');
+  });
+
+  it('websites.get -> GET /websites/{hash}', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.get('test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/test-id');
+  });
+
+  it('websites.update -> PATCH /websites/{hash}', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.update('test-id', {} as never);
+    expect(calls[0].method).toBe('PATCH');
+    expect(calls[0].path).toBe('/websites/test-id');
+  });
+
+  it('websites.delete -> DELETE /websites/{hash}', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.delete('test-id');
+    expect(calls[0].method).toBe('DELETE');
+    expect(calls[0].path).toBe('/websites/test-id');
+  });
+
+  it('websites.getPreviewLink -> GET /websites/{hash}/preview-link', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.getPreviewLink('test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/test-id/preview-link');
+  });
+
+  it('websites.listPages -> GET /websites/{hash}/pages', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.listPages('test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/test-id/pages');
+  });
+
+  it('websites.createPage -> POST /websites/{hash}/pages', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.createPage('test-id', {} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/websites/test-id/pages');
+  });
+
+  it('websites.reorderPages -> POST /websites/{hash}/pages/reorder', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.reorderPages('test-id', {} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/websites/test-id/pages/reorder');
+  });
+
+  it('websites.getPage -> GET /websites/{hash}/pages/{page_id}', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.getPage('test-id', 'test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/websites/test-id/pages/test-id');
+  });
+
+  it('websites.updatePage -> PATCH /websites/{hash}/pages/{page_id}', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.updatePage('test-id', 'test-id', {} as never);
+    expect(calls[0].method).toBe('PATCH');
+    expect(calls[0].path).toBe('/websites/test-id/pages/test-id');
+  });
+
+  it('websites.deletePage -> DELETE /websites/{hash}/pages/{page_id}', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.deletePage('test-id', 'test-id');
+    expect(calls[0].method).toBe('DELETE');
+    expect(calls[0].path).toBe('/websites/test-id/pages/test-id');
+  });
+
+  it('websites.setPageContent -> PUT /websites/{hash}/pages/{page_id}/content', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.setPageContent('test-id', 'test-id', {} as never);
+    expect(calls[0].method).toBe('PUT');
+    expect(calls[0].path).toBe('/websites/test-id/pages/test-id/content');
+  });
+
+  it('websites.setHomePage -> POST /websites/{hash}/pages/{page_id}/home', async () => {
+    const { client, calls } = mockClient();
+    await client.websites.setHomePage('test-id', 'test-id');
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/websites/test-id/pages/test-id/home');
   });
 });
 
