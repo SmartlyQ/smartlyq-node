@@ -22506,11 +22506,11 @@ export type CreateFunnelStepData = {
          */
         type?: string;
         /**
-         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out, custom code is removed, and order forms stay without a product.
+         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out and custom code is removed. Link a button to a funnel step with href="step:SLUG" (the step's slug) or href="step:next" (the next step in order); a paragraph that is only a step link becomes a quiet button, e.g. <p><a href="step:downsell">No thanks</a></p>; a step link inside a sentence, a heading or on an image keeps its words without the link. On a website, link a page with href="page:SLUG" (its path without the /, e.g. page:about or page:about#team; page:home is the home page). Put an order form on a funnel checkout step with <div data-sq-order-form="two-step"></div> (one-step, two-step or sectioned; any other value is placed as two-step and named in the notes): it is placed without a product; websites cannot take order forms. Create the steps or pages first, then write their pages. A link to a slug that does not exist is listed in unknown_links and is never kept as a link; a link where no link can go is counted in report.step_links_dead; step:next is the next step in the funnel's order and leads nowhere on the last step (the read-back says so).
          */
         html?: string;
         /**
-         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
+         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 40 per page (as the app), 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
          */
         url?: string;
     };
@@ -22560,15 +22560,49 @@ export type CreateFunnelStepResponses = {
          */
         data?: {
             /**
-             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
+             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, orders_placed (order-form markers placed), order_forms_left_out (order-form markers on a website page), order_form_kind_unknown (order-form markers of an unknown kind, placed as two-step), step_links (step: and page: links that reach their step or page), step_links_unknown (see unknown_links), step_links_unlinked (step links in running text, headings or images, kept as words), order_form_markers_ignored (order-form markers inside a list or table, taken out), step_links_dead (step: or page: links where no link can go, now leading nowhere), product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
              */
             report?: {
                 [key: string]: number;
             };
             /**
+             * The sites of embedded frames that were removed (at most 10, each once); empty when none. Tell the person; they can add those embeds in the builder.
+             */
+            iframes_removed_hosts?: Array<string>;
+            /**
              * Plain-language notes for the person: forms left out, order forms that need a product, that nothing is published.
              */
             notes?: Array<string>;
+            /**
+             * step: and page: links that named a step or page this funnel or website does not have, with their words, e.g. step:upsel ("Yes"). That button was left out and that text link kept only its words: fix the slug and send the page again.
+             */
+            unknown_links?: Array<string>;
+            /**
+             * Every button on the page in page order (at most 50): its label and goes_to, in the words links are written with - step:SLUG, step:next, page:SLUG, an address, popup, "one-click upsell, then ...", or nothing (a button that leads nowhere). Check these instead of opening the page.
+             */
+            buttons?: Array<{
+                label?: string;
+                goes_to?: string;
+                /**
+                 * The step a step:SLUG button opens.
+                 */
+                step_id?: number;
+            }>;
+            /**
+             * The order forms on the page: type and whether a product is attached.
+             */
+            order_forms?: Array<{
+                type?: 'one-step' | 'two-step' | 'sectioned';
+                has_product?: boolean;
+            }>;
+            /**
+             * Hashes of the existing forms placed on the page.
+             */
+            forms?: Array<string>;
+            /**
+             * True when an order form or a one-click upsell button has no product yet: a person attaches it in the app (Products tab).
+             */
+            needs_product?: boolean;
         };
         meta?: RequestMeta;
     };
@@ -22718,10 +22752,35 @@ export type GetFunnelStepResponses = {
     200: {
         success?: true;
         /**
-         * A step: id, title, slug, type, position, next_step_id and preview_url (the lasting preview link).
+         * A step: id, title, slug, type, position, next_step_id and preview_url (the lasting preview link), seo_title and seo_description, and the page read back.
          */
         data?: {
-            [key: string]: unknown;
+            /**
+             * Every button on the page in page order (at most 50): its label and goes_to, in the words links are written with - step:SLUG, step:next, page:SLUG, an address, popup, "one-click upsell, then ...", or nothing (a button that leads nowhere). Check these instead of opening the page.
+             */
+            buttons?: Array<{
+                label?: string;
+                goes_to?: string;
+                /**
+                 * The step a step:SLUG button opens.
+                 */
+                step_id?: number;
+            }>;
+            /**
+             * The order forms on the page: type and whether a product is attached.
+             */
+            order_forms?: Array<{
+                type?: 'one-step' | 'two-step' | 'sectioned';
+                has_product?: boolean;
+            }>;
+            /**
+             * Hashes of the existing forms placed on the page.
+             */
+            forms?: Array<string>;
+            /**
+             * True when an order form or a one-click upsell button has no product yet: a person attaches it in the app (Products tab).
+             */
+            needs_product?: boolean;
         };
         meta?: RequestMeta;
     };
@@ -22792,11 +22851,11 @@ export type UpdateFunnelStepResponse = UpdateFunnelStepResponses[keyof UpdateFun
 export type SetFunnelStepContentData = {
     body: {
         /**
-         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out, custom code is removed, and order forms stay without a product.
+         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out and custom code is removed. Link a button to a funnel step with href="step:SLUG" (the step's slug) or href="step:next" (the next step in order); a paragraph that is only a step link becomes a quiet button, e.g. <p><a href="step:downsell">No thanks</a></p>; a step link inside a sentence, a heading or on an image keeps its words without the link. On a website, link a page with href="page:SLUG" (its path without the /, e.g. page:about or page:about#team; page:home is the home page). Put an order form on a funnel checkout step with <div data-sq-order-form="two-step"></div> (one-step, two-step or sectioned; any other value is placed as two-step and named in the notes): it is placed without a product; websites cannot take order forms. Create the steps or pages first, then write their pages. A link to a slug that does not exist is listed in unknown_links and is never kept as a link; a link where no link can go is counted in report.step_links_dead; step:next is the next step in the funnel's order and leads nowhere on the last step (the read-back says so).
          */
         html?: string;
         /**
-         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
+         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 40 per page (as the app), 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
          */
         url?: string;
     };
@@ -22850,15 +22909,49 @@ export type SetFunnelStepContentResponses = {
          */
         data?: {
             /**
-             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
+             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, orders_placed (order-form markers placed), order_forms_left_out (order-form markers on a website page), order_form_kind_unknown (order-form markers of an unknown kind, placed as two-step), step_links (step: and page: links that reach their step or page), step_links_unknown (see unknown_links), step_links_unlinked (step links in running text, headings or images, kept as words), order_form_markers_ignored (order-form markers inside a list or table, taken out), step_links_dead (step: or page: links where no link can go, now leading nowhere), product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
              */
             report?: {
                 [key: string]: number;
             };
             /**
+             * The sites of embedded frames that were removed (at most 10, each once); empty when none. Tell the person; they can add those embeds in the builder.
+             */
+            iframes_removed_hosts?: Array<string>;
+            /**
              * Plain-language notes for the person: forms left out, order forms that need a product, that nothing is published.
              */
             notes?: Array<string>;
+            /**
+             * step: and page: links that named a step or page this funnel or website does not have, with their words, e.g. step:upsel ("Yes"). That button was left out and that text link kept only its words: fix the slug and send the page again.
+             */
+            unknown_links?: Array<string>;
+            /**
+             * Every button on the page in page order (at most 50): its label and goes_to, in the words links are written with - step:SLUG, step:next, page:SLUG, an address, popup, "one-click upsell, then ...", or nothing (a button that leads nowhere). Check these instead of opening the page.
+             */
+            buttons?: Array<{
+                label?: string;
+                goes_to?: string;
+                /**
+                 * The step a step:SLUG button opens.
+                 */
+                step_id?: number;
+            }>;
+            /**
+             * The order forms on the page: type and whether a product is attached.
+             */
+            order_forms?: Array<{
+                type?: 'one-step' | 'two-step' | 'sectioned';
+                has_product?: boolean;
+            }>;
+            /**
+             * Hashes of the existing forms placed on the page.
+             */
+            forms?: Array<string>;
+            /**
+             * True when an order form or a one-click upsell button has no product yet: a person attaches it in the app (Products tab).
+             */
+            needs_product?: boolean;
         };
         meta?: RequestMeta;
     };
@@ -23454,11 +23547,11 @@ export type CreateWebsitePageData = {
         title: string;
         path?: string;
         /**
-         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out, custom code is removed, and order forms stay without a product.
+         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out and custom code is removed. Link a button to a funnel step with href="step:SLUG" (the step's slug) or href="step:next" (the next step in order); a paragraph that is only a step link becomes a quiet button, e.g. <p><a href="step:downsell">No thanks</a></p>; a step link inside a sentence, a heading or on an image keeps its words without the link. On a website, link a page with href="page:SLUG" (its path without the /, e.g. page:about or page:about#team; page:home is the home page). Put an order form on a funnel checkout step with <div data-sq-order-form="two-step"></div> (one-step, two-step or sectioned; any other value is placed as two-step and named in the notes): it is placed without a product; websites cannot take order forms. Create the steps or pages first, then write their pages. A link to a slug that does not exist is listed in unknown_links and is never kept as a link; a link where no link can go is counted in report.step_links_dead; step:next is the next step in the funnel's order and leads nowhere on the last step (the read-back says so).
          */
         html?: string;
         /**
-         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
+         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 40 per page (as the app), 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
          */
         url?: string;
     };
@@ -23508,15 +23601,49 @@ export type CreateWebsitePageResponses = {
          */
         data?: {
             /**
-             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
+             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, orders_placed (order-form markers placed), order_forms_left_out (order-form markers on a website page), order_form_kind_unknown (order-form markers of an unknown kind, placed as two-step), step_links (step: and page: links that reach their step or page), step_links_unknown (see unknown_links), step_links_unlinked (step links in running text, headings or images, kept as words), order_form_markers_ignored (order-form markers inside a list or table, taken out), step_links_dead (step: or page: links where no link can go, now leading nowhere), product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
              */
             report?: {
                 [key: string]: number;
             };
             /**
+             * The sites of embedded frames that were removed (at most 10, each once); empty when none. Tell the person; they can add those embeds in the builder.
+             */
+            iframes_removed_hosts?: Array<string>;
+            /**
              * Plain-language notes for the person: forms left out, order forms that need a product, that nothing is published.
              */
             notes?: Array<string>;
+            /**
+             * step: and page: links that named a step or page this funnel or website does not have, with their words, e.g. step:upsel ("Yes"). That button was left out and that text link kept only its words: fix the slug and send the page again.
+             */
+            unknown_links?: Array<string>;
+            /**
+             * Every button on the page in page order (at most 50): its label and goes_to, in the words links are written with - step:SLUG, step:next, page:SLUG, an address, popup, "one-click upsell, then ...", or nothing (a button that leads nowhere). Check these instead of opening the page.
+             */
+            buttons?: Array<{
+                label?: string;
+                goes_to?: string;
+                /**
+                 * The step a step:SLUG button opens.
+                 */
+                step_id?: number;
+            }>;
+            /**
+             * The order forms on the page: type and whether a product is attached.
+             */
+            order_forms?: Array<{
+                type?: 'one-step' | 'two-step' | 'sectioned';
+                has_product?: boolean;
+            }>;
+            /**
+             * Hashes of the existing forms placed on the page.
+             */
+            forms?: Array<string>;
+            /**
+             * True when an order form or a one-click upsell button has no product yet: a person attaches it in the app (Products tab).
+             */
+            needs_product?: boolean;
         };
         meta?: RequestMeta;
     };
@@ -23666,10 +23793,35 @@ export type GetWebsitePageResponses = {
     200: {
         success?: true;
         /**
-         * A page: id, title, path, is_home, position and preview_url (the lasting preview link).
+         * A page: id, title, path, is_home, position and preview_url (the lasting preview link), seo_title and seo_description, and the page read back.
          */
         data?: {
-            [key: string]: unknown;
+            /**
+             * Every button on the page in page order (at most 50): its label and goes_to, in the words links are written with - step:SLUG, step:next, page:SLUG, an address, popup, "one-click upsell, then ...", or nothing (a button that leads nowhere). Check these instead of opening the page.
+             */
+            buttons?: Array<{
+                label?: string;
+                goes_to?: string;
+                /**
+                 * The step a step:SLUG button opens.
+                 */
+                step_id?: number;
+            }>;
+            /**
+             * The order forms on the page: type and whether a product is attached.
+             */
+            order_forms?: Array<{
+                type?: 'one-step' | 'two-step' | 'sectioned';
+                has_product?: boolean;
+            }>;
+            /**
+             * Hashes of the existing forms placed on the page.
+             */
+            forms?: Array<string>;
+            /**
+             * True when an order form or a one-click upsell button has no product yet: a person attaches it in the app (Products tab).
+             */
+            needs_product?: boolean;
         };
         meta?: RequestMeta;
     };
@@ -23738,11 +23890,11 @@ export type UpdateWebsitePageResponse = UpdateWebsitePageResponses[keyof UpdateW
 export type SetWebsitePageContentData = {
     body: {
         /**
-         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out, custom code is removed, and order forms stay without a product.
+         * The full page: HTML with its CSS in <style> tags (up to 2 MB). It becomes normal builder elements. Place an EXISTING form with <div data-sq-form="FORM_HASH"></div> (hashes from GET /funnels/forms). A <form> in the HTML is left out and custom code is removed. Link a button to a funnel step with href="step:SLUG" (the step's slug) or href="step:next" (the next step in order); a paragraph that is only a step link becomes a quiet button, e.g. <p><a href="step:downsell">No thanks</a></p>; a step link inside a sentence, a heading or on an image keeps its words without the link. On a website, link a page with href="page:SLUG" (its path without the /, e.g. page:about or page:about#team; page:home is the home page). Put an order form on a funnel checkout step with <div data-sq-order-form="two-step"></div> (one-step, two-step or sectioned; any other value is placed as two-step and named in the notes): it is placed without a product; websites cannot take order forms. Create the steps or pages first, then write their pages. A link to a slug that does not exist is listed in unknown_links and is never kept as a link; a link where no link can go is counted in report.step_links_dead; step:next is the next step in the funnel's order and leads nowhere on the last step (the read-back says so).
          */
         html?: string;
         /**
-         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 3 per page, 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
+         * Instead of html: a public https page to copy (20 copies a day per workspace). Its images are copied to our storage. mp4 and webm video files are copied too: at most 40 per page (as the app), 1 GB each and 5 GB per workspace per day; players (YouTube, Vimeo, Wistia, Loom) stay players. A video over a limit stays on its source address and the report counts it (videos_not_copied_per_page_cap, _daily_cap, _too_large, _time_budget).
          */
         url?: string;
     };
@@ -23796,15 +23948,49 @@ export type SetWebsitePageContentResponses = {
          */
         data?: {
             /**
-             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
+             * What the conversion did: element counts, plus forms_placed, forms_left_out, custom_code_removed, embeds_removed, iframes_removed (frames from sites that are not allowed), order_forms, orders_placed (order-form markers placed), order_forms_left_out (order-form markers on a website page), order_form_kind_unknown (order-form markers of an unknown kind, placed as two-step), step_links (step: and page: links that reach their step or page), step_links_unknown (see unknown_links), step_links_unlinked (step links in running text, headings or images, kept as words), order_form_markers_ignored (order-form markers inside a list or table, taken out), step_links_dead (step: or page: links where no link can go, now leading nowhere), product_links_removed, videos_copied, video_bytes_copied and videos_not_copied_per_page_cap / _daily_cap / _too_large / _time_budget (tell the person about videos left on their source). The answer's video_limits gives the limits.
              */
             report?: {
                 [key: string]: number;
             };
             /**
+             * The sites of embedded frames that were removed (at most 10, each once); empty when none. Tell the person; they can add those embeds in the builder.
+             */
+            iframes_removed_hosts?: Array<string>;
+            /**
              * Plain-language notes for the person: forms left out, order forms that need a product, that nothing is published.
              */
             notes?: Array<string>;
+            /**
+             * step: and page: links that named a step or page this funnel or website does not have, with their words, e.g. step:upsel ("Yes"). That button was left out and that text link kept only its words: fix the slug and send the page again.
+             */
+            unknown_links?: Array<string>;
+            /**
+             * Every button on the page in page order (at most 50): its label and goes_to, in the words links are written with - step:SLUG, step:next, page:SLUG, an address, popup, "one-click upsell, then ...", or nothing (a button that leads nowhere). Check these instead of opening the page.
+             */
+            buttons?: Array<{
+                label?: string;
+                goes_to?: string;
+                /**
+                 * The step a step:SLUG button opens.
+                 */
+                step_id?: number;
+            }>;
+            /**
+             * The order forms on the page: type and whether a product is attached.
+             */
+            order_forms?: Array<{
+                type?: 'one-step' | 'two-step' | 'sectioned';
+                has_product?: boolean;
+            }>;
+            /**
+             * Hashes of the existing forms placed on the page.
+             */
+            forms?: Array<string>;
+            /**
+             * True when an order form or a one-click upsell button has no product yet: a person attaches it in the app (Products tab).
+             */
+            needs_product?: boolean;
         };
         meta?: RequestMeta;
     };
@@ -23921,7 +24107,7 @@ export type CopyFunnelFromUrlsResponses = {
                  */
                 reasons?: Array<string>;
                 /**
-                 * to_next, decline, to_copied_page, left_alone, decline_text_links (text links that read like a decline, to check in the builder).
+                 * to_next, decline, to_copied_page, to_order_form (on a page with an order form, buy buttons scroll to that form instead of skipping payment), kept (buttons the importer already set: a one-click upsell, a step, a popup), left_alone, decline_text_links (text links that read like a decline, to check in the builder).
                  */
                 buttons?: {
                     [key: string]: unknown;
@@ -23934,6 +24120,10 @@ export type CopyFunnelFromUrlsResponses = {
                 report?: {
                     [key: string]: number;
                 };
+                /**
+                 * Sites of embedded frames removed from this step (at most 10).
+                 */
+                iframes_removed_hosts?: Array<string>;
             }>;
             not_copied?: Array<{
                 url?: string;
