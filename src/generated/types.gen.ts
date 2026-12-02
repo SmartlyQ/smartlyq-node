@@ -6799,17 +6799,25 @@ export type SuggestEmphasisResponse = SuggestEmphasisResponses[keyof SuggestEmph
 export type GenerateViralThumbnailData = {
     body: {
         /**
-         * Video title (1-300 chars).
+         * Video title (1-300 chars). Drives the headline written on the thumbnail.
          */
         title: string;
         /**
-         * 16:9 (YouTube) or 9:16 (Shorts/Reels/TikTok).
+         * 16:9 (YouTube), 9:16 (Shorts/Reels/TikTok) or 1:1 (square).
          */
-        aspect_ratio?: '16:9' | '9:16';
+        aspect_ratio?: '16:9' | '9:16' | '1:1';
         /**
-         * Optional https reference image whose subject is preserved.
+         * Optional: your idea for the picture, as a description (not text to print), e.g. "me pointing at a laptop on fire, shocked face".
+         */
+        concept?: string;
+        /**
+         * Optional public https image whose subject is kept: your photo, or a frame of the video.
          */
         image_url?: string;
+        /**
+         * Set true when `image_url` is a frame of the video itself: the person is kept exactly as they look and any subtitles or text in the frame are left out. Needs `image_url`.
+         */
+        image_is_video_frame?: boolean;
     };
     path?: never;
     query?: never;
@@ -6845,6 +6853,10 @@ export type GenerateViralThumbnailResponses = {
         success?: true;
         data?: {
             image_url?: string;
+            /**
+             * The thumbnail's media library item.
+             */
+            media_id?: string;
         };
         meta?: RequestMeta;
     };
