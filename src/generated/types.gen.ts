@@ -13538,6 +13538,9 @@ export type UpdatePostMetadataData = {
         description?: string;
         tags?: Array<string>;
         playlist_id?: string;
+        /**
+         * Public URL of a JPEG or PNG, up to 50 MB. When YouTube refuses it (e.g. the channel is not phone-verified) the call answers 422 PLATFORM_ERROR with YouTube's reason.
+         */
         thumbnail_url?: string;
     };
     path: {
