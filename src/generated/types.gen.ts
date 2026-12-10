@@ -1045,21 +1045,24 @@ export type BalanceResponse = {
     success?: true;
     data?: {
         /**
-         * Total available balance
+         * Total available balance, in US dollars
          */
         balance?: string;
         /**
-         * Credits purchased via top-up
+         * The part you bought with top-ups, in US dollars. It does not expire.
          */
         purchased_balance?: string;
         /**
-         * Credits from subscription plan
+         * The part that comes with the plan this month, in US dollars
          */
         monthly_balance?: string;
         /**
-         * When monthly credits reset
+         * When the monthly balance renews next (UTC). Null when there is no renewal ahead, for example on a plan without monthly API credits.
          */
-        monthly_reset_at?: string;
+        monthly_reset_at?: string | null;
+        /**
+         * Always USD: the API wallet is in US dollars.
+         */
         currency?: string;
     };
     meta?: RequestMeta;
