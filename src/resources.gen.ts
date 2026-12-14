@@ -111,6 +111,16 @@ export class AdsResource {
     return this._client.request('POST', `/ads/ad-sets/${encodeURIComponent(id)}/duplicate`, { options });
   }
 
+  /** Add ads to an ad set `POST /ads/ad-sets/{id}/ads` */
+  createSet(id: string, body: t.CreateAdSetAdsData['body'], options?: RequestOptions): Promise<t.CreateAdSetAdsResponses[keyof t.CreateAdSetAdsResponses]> {
+    return this._client.request('POST', `/ads/ad-sets/${encodeURIComponent(id)}/ads`, { body, options });
+  }
+
+  /** Get an ad launch `GET /ads/launches/{id}` */
+  getLaunch(id: string, options?: RequestOptions): Promise<t.GetAdLaunchResponses[keyof t.GetAdLaunchResponses]> {
+    return this._client.request('GET', `/ads/launches/${encodeURIComponent(id)}`, { options });
+  }
+
   /** Archive an ad set `POST /ads/ad-sets/{id}/archive` */
   archiveSet(id: string, options?: RequestOptions): Promise<t.ArchiveAdSetResponses[keyof t.ArchiveAdSetResponses]> {
     return this._client.request('POST', `/ads/ad-sets/${encodeURIComponent(id)}/archive`, { options });

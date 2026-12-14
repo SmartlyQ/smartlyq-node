@@ -18675,6 +18675,14 @@ export type UpdateAdCampaignData = {
     body?: {
         name?: string;
         budget_amount?: number;
+        /**
+         * YYYY-MM-DD. Today or earlier starts as soon as the campaign is on. Once an ad set has started, Meta no longer moves its start.
+         */
+        start_date?: string;
+        /**
+         * YYYY-MM-DD, the last day it runs. Empty removes the end date (not with a lifetime budget).
+         */
+        end_date?: string;
     };
     path: {
         /**
@@ -19226,6 +19234,162 @@ export type DuplicateAdSetResponses = {
 };
 
 export type DuplicateAdSetResponse = DuplicateAdSetResponses[keyof DuplicateAdSetResponses];
+
+export type CreateAdSetAdsData = {
+    body: {
+        /**
+         * The Facebook Page the ads run from. Required unless a Page is saved in the ad account's launch settings.
+         */
+        page_id?: string;
+        /**
+         * Optional Instagram account the ads run from.
+         */
+        instagram_user_id?: string;
+        /**
+         * `PAUSED` (default) spends nothing. `ACTIVE` starts spending once Meta approves the ad, if its campaign and ad set are on.
+         */
+        status?: 'PAUSED' | 'ACTIVE';
+        /**
+         * For every ad without its own.
+         */
+        primary_text?: string;
+        /**
+         * For every ad without its own.
+         */
+        headline?: string;
+        /**
+         * For every ad without its own.
+         */
+        description?: string;
+        /**
+         * Button. `LEARN_MORE` when not sent.
+         */
+        cta?: 'LEARN_MORE' | 'SHOP_NOW' | 'SIGN_UP' | 'BOOK_NOW' | 'CONTACT_US' | 'DOWNLOAD' | 'GET_OFFER' | 'SUBSCRIBE' | 'ORDER_NOW' | 'APPLY_NOW' | 'GET_QUOTE' | 'WATCH_MORE';
+        /**
+         * The page the ads open. Required here or in each ad.
+         */
+        destination_url?: string;
+        /**
+         * Optional tags added to every link.
+         */
+        url_tags?: string;
+        ads: Array<{
+            /**
+             * Name of the ad in Ads Manager.
+             */
+            name?: string;
+            /**
+             * Public address of a JPG, PNG or GIF, at least 600px wide. Send this or `media_id`.
+             */
+            image_url?: string;
+            /**
+             * An image or video from `GET /media`, instead of `image_url`. Videos work only this way.
+             */
+            media_id?: string;
+            /**
+             * Optional second image (9:16) for Facebook and Instagram stories. The first one is then used in the feeds.
+             */
+            story_image_url?: string;
+            /**
+             * The story file from `GET /media`, instead of `story_image_url`. It must be the same kind (image or video) as the first file.
+             */
+            story_media_id?: string;
+            primary_text?: string;
+            headline?: string;
+            description?: string;
+            cta?: 'LEARN_MORE' | 'SHOP_NOW' | 'SIGN_UP' | 'BOOK_NOW' | 'CONTACT_US' | 'DOWNLOAD' | 'GET_OFFER' | 'SUBSCRIBE' | 'ORDER_NOW' | 'APPLY_NOW' | 'GET_QUOTE' | 'WATCH_MORE';
+            destination_url?: string;
+        }>;
+    };
+    path: {
+        /**
+         * Ad set ID
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/ads/ad-sets/{id}/ads';
+};
+
+export type CreateAdSetAdsErrors = {
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type CreateAdSetAdsError = CreateAdSetAdsErrors[keyof CreateAdSetAdsErrors];
+
+export type CreateAdSetAdsResponses = {
+    /**
+     * Ads queued
+     */
+    202: {
+        success?: true;
+        data?: {
+            launch_id?: number;
+            status?: string;
+            ads?: number;
+            ads_status?: string;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type CreateAdSetAdsResponse = CreateAdSetAdsResponses[keyof CreateAdSetAdsResponses];
+
+export type GetAdLaunchData = {
+    body?: never;
+    path: {
+        /**
+         * The `launch_id`
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/ads/launches/{id}';
+};
+
+export type GetAdLaunchErrors = {
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type GetAdLaunchError = GetAdLaunchErrors[keyof GetAdLaunchErrors];
+
+export type GetAdLaunchResponses = {
+    /**
+     * The launch
+     */
+    200: {
+        success?: true;
+        data?: {
+            id?: number;
+            status?: 'scheduled' | 'queued' | 'running' | 'done' | 'partial' | 'failed' | 'canceled';
+            finished?: boolean;
+            ads_total?: number;
+            ads_created?: number;
+            ads_failed?: number;
+            message?: string | null;
+            ads?: Array<{
+                name?: string;
+                status?: 'pending' | 'created' | 'failed' | 'skipped';
+                id?: number | null;
+                platform_ad_id?: string | null;
+                error?: string | null;
+            }>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetAdLaunchResponse = GetAdLaunchResponses[keyof GetAdLaunchResponses];
 
 export type ArchiveAdSetData = {
     body?: never;

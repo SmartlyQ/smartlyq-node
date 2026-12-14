@@ -159,6 +159,20 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/ad-sets/test-id/duplicate');
   });
 
+  it('ads.createSet -> POST /ads/ad-sets/{id}/ads', async () => {
+    const { client, calls } = mockClient();
+    await client.ads.createSet('test-id', {} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/ads/ad-sets/test-id/ads');
+  });
+
+  it('ads.getLaunch -> GET /ads/launches/{id}', async () => {
+    const { client, calls } = mockClient();
+    await client.ads.getLaunch('test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/launches/test-id');
+  });
+
   it('ads.archiveSet -> POST /ads/ad-sets/{id}/archive', async () => {
     const { client, calls } = mockClient();
     await client.ads.archiveSet('test-id');
