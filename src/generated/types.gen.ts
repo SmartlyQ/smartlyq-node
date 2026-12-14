@@ -18520,9 +18520,18 @@ export type CreateAdCampaignData = {
             [key: string]: unknown | string | ('image' | 'video') | Array<string> | Array<string> | undefined;
         };
         settings?: {
+            /**
+             * Meta pixel to track and optimize on (with `objective: sales`, purchases). Use `platform_pixel_id` from `GET /ads/pixels`; our own `id` is accepted too. A pixel that is not in the workspace is refused before anything is created.
+             */
             pixel_id?: string;
+            /**
+             * On by default when `pixel_id` is sent. Send false to leave the pixel out of the optimization.
+             */
             pixel_tracking?: boolean;
             conversion_event?: string;
+            /**
+             * Meta instant form for `objective: leads`. Use `platform_form_id` from `GET /ads/lead-forms`; our own `id` is accepted too.
+             */
             lead_form_id?: string;
             placements?: Array<string>;
             /**
@@ -19594,6 +19603,10 @@ export type ListAdAudiencesResponses = {
         success?: true;
         data?: Array<{
             id?: number;
+            /**
+             * The platform's own audience id. Empty while the audience exists only here.
+             */
+            platform_audience_id?: string;
             name?: string;
             platform?: string;
             type?: 'custom' | 'lookalike' | 'retargeting';
@@ -19696,6 +19709,14 @@ export type ListAdPixelsResponses = {
         success?: true;
         data?: Array<{
             id?: number;
+            /**
+             * The ad account the pixel was synced from.
+             */
+            ad_account_id?: string;
+            /**
+             * The platform's own pixel id. For Meta, send it as `settings.pixel_id` on `POST /ads/campaigns`.
+             */
+            platform_pixel_id?: string;
             name?: string;
             platform?: string;
             type?: 'pixel' | 'conversion_action';
@@ -19728,6 +19749,10 @@ export type ListAdLeadFormsResponses = {
         success?: true;
         data?: Array<{
             id?: number;
+            /**
+             * Meta's own form id. Send it as `settings.lead_form_id` on `POST /ads/campaigns`.
+             */
+            platform_form_id?: string;
             name?: string;
             platform?: string;
             page_id?: string;
