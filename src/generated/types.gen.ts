@@ -18482,16 +18482,20 @@ export type CreateAdCampaignData = {
         name: string;
         objective?: string;
         /**
-         * Meta only - required to launch live, otherwise a draft is created.
+         * Meta only - needed to create the campaign on Meta (paused by default, see `status`). Without it, only a draft is saved here.
          */
         page_id?: string;
+        /**
+         * Meta with a `page_id` only - applied to the campaign, the ad set and the ad. `PAUSED` (default) spends nothing. `ACTIVE` starts spending as soon as Meta approves the ad.
+         */
+        status?: 'PAUSED' | 'ACTIVE';
         ad_account_id?: string;
         budget?: number;
         budget_type?: 'daily' | 'lifetime';
         start_date?: string;
         end_date?: string;
         /**
-         * Non-Meta only - true creates an active local draft instead of a draft.
+         * Has no effect: campaigns on other platforms are always saved as a draft. For Meta use `status`.
          */
         launch?: boolean;
         targeting?: {
