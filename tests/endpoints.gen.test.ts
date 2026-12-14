@@ -187,10 +187,31 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/ads');
   });
 
+  it('ads.listMedia -> GET /ads/media', async () => {
+    const { client, calls } = mockClient();
+    await client.ads.listMedia();
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/media');
+  });
+
+  it('ads.uploadMedia -> POST /ads/media', async () => {
+    const { client, calls } = mockClient();
+    await client.ads.uploadMedia({} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/ads/media');
+  });
+
   it('ads.get -> GET /ads/ads/{id}', async () => {
     const { client, calls } = mockClient();
     await client.ads.get('test-id');
     expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/ads/test-id');
+  });
+
+  it('ads.update -> PATCH /ads/ads/{id}', async () => {
+    const { client, calls } = mockClient();
+    await client.ads.update('test-id', {} as never);
+    expect(calls[0].method).toBe('PATCH');
     expect(calls[0].path).toBe('/ads/ads/test-id');
   });
 
@@ -1617,6 +1638,20 @@ describe('media', () => {
     await client.media.confirmUpload('test-id');
     expect(calls[0].method).toBe('POST');
     expect(calls[0].path).toBe('/media/test-id/confirm');
+  });
+
+  it('media.createUploadLink -> POST /media/upload-links', async () => {
+    const { client, calls } = mockClient();
+    await client.media.createUploadLink();
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/media/upload-links');
+  });
+
+  it('media.getUploadLink -> GET /media/upload-links/{id}', async () => {
+    const { client, calls } = mockClient();
+    await client.media.getUploadLink('test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/media/upload-links/test-id');
   });
 
   it('media.uploadDirect -> POST /media/upload-direct', async () => {

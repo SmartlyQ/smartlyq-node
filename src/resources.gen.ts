@@ -131,9 +131,24 @@ export class AdsResource {
     return this._client.request('GET', '/ads/ads', { query, options });
   }
 
+  /** List the Meta media library `GET /ads/media` */
+  listMedia(query?: t.ListAdMediaData['query'], options?: RequestOptions): Promise<t.ListAdMediaResponses[keyof t.ListAdMediaResponses]> {
+    return this._client.request('GET', '/ads/media', { query, options });
+  }
+
+  /** Save to the Meta media library `POST /ads/media` */
+  uploadMedia(body: t.UploadAdMediaData['body'], options?: RequestOptions): Promise<t.UploadAdMediaResponses[keyof t.UploadAdMediaResponses]> {
+    return this._client.request('POST', '/ads/media', { body, options });
+  }
+
   /** Get an ad `GET /ads/ads/{id}` */
   get(id: string, options?: RequestOptions): Promise<t.GetAdResponses[keyof t.GetAdResponses]> {
     return this._client.request('GET', `/ads/ads/${encodeURIComponent(id)}`, { options });
+  }
+
+  /** Change an ad `PATCH /ads/ads/{id}` */
+  update(id: string, body: t.UpdateAdData['body'], options?: RequestOptions): Promise<t.UpdateAdResponses[keyof t.UpdateAdResponses]> {
+    return this._client.request('PATCH', `/ads/ads/${encodeURIComponent(id)}`, { body, options });
   }
 
   /** Delete an ad `DELETE /ads/ads/{id}` */
@@ -1234,6 +1249,16 @@ export class MediaResource {
   /** Confirm a presigned upload `POST /media/{media_id}/confirm` */
   confirmUpload(mediaId: string, options?: RequestOptions): Promise<t.ConfirmMediaUploadResponses[keyof t.ConfirmMediaUploadResponses]> {
     return this._client.request('POST', `/media/${encodeURIComponent(mediaId)}/confirm`, { options });
+  }
+
+  /** Create an upload link `POST /media/upload-links` */
+  createUploadLink(options?: RequestOptions): Promise<t.CreateMediaUploadLinkResponses[keyof t.CreateMediaUploadLinkResponses]> {
+    return this._client.request('POST', '/media/upload-links', { options });
+  }
+
+  /** Get the files of an upload link `GET /media/upload-links/{id}` */
+  getUploadLink(id: string, options?: RequestOptions): Promise<t.GetMediaUploadLinkResponses[keyof t.GetMediaUploadLinkResponses]> {
+    return this._client.request('GET', `/media/upload-links/${encodeURIComponent(id)}`, { options });
   }
 
   /** Upload a file directly `POST /media/upload-direct` */

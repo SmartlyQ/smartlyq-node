@@ -15212,6 +15212,77 @@ export type ConnectSelectResponses = {
 
 export type ConnectSelectResponse = ConnectSelectResponses[keyof ConnectSelectResponses];
 
+export type CreateMediaUploadLinkData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/media/upload-links';
+};
+
+export type CreateMediaUploadLinkResponses = {
+    /**
+     * Link created
+     */
+    201: {
+        success?: true;
+        data?: {
+            id?: string;
+            /**
+             * Show this to the person.
+             */
+            url?: string;
+            expires_at?: string;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type CreateMediaUploadLinkResponse = CreateMediaUploadLinkResponses[keyof CreateMediaUploadLinkResponses];
+
+export type GetMediaUploadLinkData = {
+    body?: never;
+    path: {
+        /**
+         * The `id` of the link
+         */
+        id: string;
+    };
+    query?: never;
+    url: '/media/upload-links/{id}';
+};
+
+export type GetMediaUploadLinkErrors = {
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+};
+
+export type GetMediaUploadLinkError = GetMediaUploadLinkErrors[keyof GetMediaUploadLinkErrors];
+
+export type GetMediaUploadLinkResponses = {
+    /**
+     * The files
+     */
+    200: {
+        success?: true;
+        data?: {
+            id?: string;
+            open?: boolean;
+            expires_at?: string;
+            files?: Array<{
+                media_id?: string;
+                type?: 'image' | 'video';
+                name?: string;
+                url?: string;
+            }>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetMediaUploadLinkResponse = GetMediaUploadLinkResponses[keyof GetMediaUploadLinkResponses];
+
 export type UploadMediaDirectData = {
     body: {
         /**
@@ -18507,6 +18578,9 @@ export type CreateAdCampaignData = {
              */
             object_story_id?: string;
             image_url?: string;
+            /**
+             * Public address of the video file itself. With `image_url` next to it, that image is the cover; without one, Meta's own is used. If Meta needs more time for a long video, nothing is created and the answer says so: save it first with `POST /ads/media`, then send its `media_id`.
+             */
             video_url?: string;
             format?: 'image' | 'video';
             headlines?: Array<string>;
@@ -18517,6 +18591,10 @@ export type CreateAdCampaignData = {
              * Standard link CTAs, or MESSAGE_PAGE (pairs with settings.destination_type=messenger) or CALL_NOW (pairs with settings.phone_number).
              */
             cta?: string;
+            /**
+             * Meta only - a file you already have, instead of `image_url` or `video_url`: an id from `GET /media` or `GET /ads/media`.
+             */
+            media_id?: string;
             [key: string]: unknown | string | ('image' | 'video') | Array<string> | Array<string> | undefined;
         };
         settings?: {
@@ -19279,27 +19357,96 @@ export type CreateAdSetAdsData = {
              */
             name?: string;
             /**
-             * Public address of a JPG, PNG or GIF, at least 600px wide. Send this or `media_id`.
+             * Public address of a JPG, PNG or GIF, at least 600px wide. Send one of `image_url`, `video_url` or `media_id`.
              */
             image_url?: string;
             /**
-             * An image or video from `GET /media`, instead of `image_url`. Videos work only this way.
+             * Public address of the video file itself (MP4 or MOV). Pages of video sites and file-sharing links do not work.
+             */
+            video_url?: string;
+            /**
+             * A file you already have: an id from `GET /media` (this workspace) or `GET /ads/media` (the ad account's Meta library).
              */
             media_id?: string;
             /**
-             * Optional second image (9:16) for Facebook and Instagram stories. The first one is then used in the feeds.
+             * Cover of a video. Without one, Meta's own is used.
+             */
+            cover_image_url?: string;
+            /**
+             * Cover of a video from `GET /ads/media`, instead of `cover_image_url`.
+             */
+            cover_media_id?: string;
+            /**
+             * Optional second version (9:16) for Facebook and Instagram stories. The first file is then used in the feeds. Both must be images or both videos.
              */
             story_image_url?: string;
             /**
-             * The story file from `GET /media`, instead of `story_image_url`. It must be the same kind (image or video) as the first file.
+             * The story version as a video address.
+             */
+            story_video_url?: string;
+            /**
+             * The story version by its id.
              */
             story_media_id?: string;
+            /**
+             * Makes the ad a carousel of 2 to 10 cards, images and videos mixed. Each card takes its own file, headline, description, button and link; what a card leaves out comes from the ad. The primary text belongs to the ad.
+             */
+            cards?: Array<{
+                /**
+                 * Public address of a JPG, PNG or GIF, at least 600px wide. Send one of `image_url`, `video_url` or `media_id`.
+                 */
+                image_url?: string;
+                /**
+                 * Public address of the video file itself (MP4 or MOV). Pages of video sites and file-sharing links do not work.
+                 */
+                video_url?: string;
+                /**
+                 * A file you already have: an id from `GET /media` (this workspace) or `GET /ads/media` (the ad account's Meta library).
+                 */
+                media_id?: string;
+                /**
+                 * Cover of a video. Without one, Meta's own is used.
+                 */
+                cover_image_url?: string;
+                /**
+                 * Cover of a video from `GET /ads/media`, instead of `cover_image_url`.
+                 */
+                cover_media_id?: string;
+                headline?: string;
+                description?: string;
+                cta?: 'LEARN_MORE' | 'SHOP_NOW' | 'SIGN_UP' | 'BOOK_NOW' | 'CONTACT_US' | 'DOWNLOAD' | 'GET_OFFER' | 'SUBSCRIBE' | 'ORDER_NOW' | 'APPLY_NOW' | 'GET_QUOTE' | 'WATCH_MORE';
+                destination_url?: string;
+            }>;
             primary_text?: string;
             headline?: string;
             description?: string;
+            /**
+             * Several texts for Meta to test, up to 5. Single image ads only; other ads use the first.
+             */
+            primary_texts?: Array<string>;
+            /**
+             * Several headlines, up to 5. Single image ads only; other ads use the first.
+             */
+            headlines?: Array<string>;
+            /**
+             * Several descriptions, up to 5. Single image ads only; other ads use the first.
+             */
+            descriptions?: Array<string>;
             cta?: 'LEARN_MORE' | 'SHOP_NOW' | 'SIGN_UP' | 'BOOK_NOW' | 'CONTACT_US' | 'DOWNLOAD' | 'GET_OFFER' | 'SUBSCRIBE' | 'ORDER_NOW' | 'APPLY_NOW' | 'GET_QUOTE' | 'WATCH_MORE';
             destination_url?: string;
         }>;
+        /**
+         * Several texts for Meta to test, up to 5. Single image ads only; other ads use the first.
+         */
+        primary_texts?: Array<string>;
+        /**
+         * Several headlines, up to 5. Single image ads only; other ads use the first.
+         */
+        headlines?: Array<string>;
+        /**
+         * Several descriptions, up to 5. Single image ads only; other ads use the first.
+         */
+        descriptions?: Array<string>;
     };
     path: {
         /**
@@ -19335,6 +19482,10 @@ export type CreateAdSetAdsResponses = {
             status?: string;
             ads?: number;
             ads_status?: string;
+            /**
+             * For example, that only the first headline is used because the ad has a story version.
+             */
+            warnings?: Array<string>;
         };
         meta?: RequestMeta;
     };
@@ -19379,7 +19530,7 @@ export type GetAdLaunchResponses = {
             message?: string | null;
             ads?: Array<{
                 name?: string;
-                status?: 'pending' | 'created' | 'failed' | 'skipped';
+                status?: 'pending' | 'created' | 'updated' | 'failed' | 'skipped';
                 id?: number | null;
                 platform_ad_id?: string | null;
                 error?: string | null;
@@ -19479,6 +19630,125 @@ export type ListAdsResponses = {
 
 export type ListAdsResponse = ListAdsResponses[keyof ListAdsResponses];
 
+export type ListAdMediaData = {
+    body?: never;
+    path?: never;
+    query?: {
+        type?: 'image' | 'video';
+        /**
+         * From `GET /ads/accounts`. The default Meta ad account when not sent.
+         */
+        ad_account_id?: string;
+        /**
+         * The `after` of the previous page.
+         */
+        after?: string;
+        per_page?: number;
+    };
+    url: '/ads/media';
+};
+
+export type ListAdMediaErrors = {
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type ListAdMediaError = ListAdMediaErrors[keyof ListAdMediaErrors];
+
+export type ListAdMediaResponses = {
+    /**
+     * One page
+     */
+    200: {
+        success?: true;
+        data?: {
+            ad_account_id?: string;
+            items?: Array<{
+                media_id?: string;
+                type?: 'image' | 'video';
+                name?: string;
+                /**
+                 * Videos only.
+                 */
+                seconds?: number;
+                /**
+                 * Images only.
+                 */
+                width?: number;
+                /**
+                 * Images only.
+                 */
+                height?: number;
+                preview_url?: string;
+                created_time?: string;
+            }>;
+            /**
+             * Null on the last page.
+             */
+            after?: string | null;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ListAdMediaResponse = ListAdMediaResponses[keyof ListAdMediaResponses];
+
+export type UploadAdMediaData = {
+    body: {
+        /**
+         * Send one of `image_url`, `video_url` or `media_id`.
+         */
+        image_url?: string;
+        /**
+         * Public address of the video file itself.
+         */
+        video_url?: string;
+        /**
+         * A file from `GET /media`.
+         */
+        media_id?: string;
+        /**
+         * Name in the library. Videos only.
+         */
+        name?: string;
+        /**
+         * The default Meta ad account when not sent.
+         */
+        ad_account_id?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/ads/media';
+};
+
+export type UploadAdMediaErrors = {
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type UploadAdMediaError = UploadAdMediaErrors[keyof UploadAdMediaErrors];
+
+export type UploadAdMediaResponses = {
+    /**
+     * Saved
+     */
+    201: {
+        success?: true;
+        data?: {
+            media_id?: string;
+            type?: 'image' | 'video';
+            ad_account_id?: string;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type UploadAdMediaResponse = UploadAdMediaResponses[keyof UploadAdMediaResponses];
+
 export type DeleteAdData = {
     body?: never;
     path: {
@@ -19569,6 +19839,149 @@ export type GetAdResponses = {
 };
 
 export type GetAdResponse = GetAdResponses[keyof GetAdResponses];
+
+export type UpdateAdData = {
+    body: {
+        /**
+         * Name of the ad in Ads Manager.
+         */
+        name?: string;
+        /**
+         * Public address of a JPG, PNG or GIF, at least 600px wide. Send one of `image_url`, `video_url` or `media_id`.
+         */
+        image_url?: string;
+        /**
+         * Public address of the video file itself (MP4 or MOV). Pages of video sites and file-sharing links do not work.
+         */
+        video_url?: string;
+        /**
+         * A file you already have: an id from `GET /media` (this workspace) or `GET /ads/media` (the ad account's Meta library).
+         */
+        media_id?: string;
+        /**
+         * Cover of a video. Without one, Meta's own is used.
+         */
+        cover_image_url?: string;
+        /**
+         * Cover of a video from `GET /ads/media`, instead of `cover_image_url`.
+         */
+        cover_media_id?: string;
+        /**
+         * Optional second version (9:16) for Facebook and Instagram stories. The first file is then used in the feeds. Both must be images or both videos.
+         */
+        story_image_url?: string;
+        /**
+         * The story version as a video address.
+         */
+        story_video_url?: string;
+        /**
+         * The story version by its id.
+         */
+        story_media_id?: string;
+        /**
+         * Makes the ad a carousel of 2 to 10 cards, images and videos mixed. Each card takes its own file, headline, description, button and link; what a card leaves out comes from the ad. The primary text belongs to the ad.
+         */
+        cards?: Array<{
+            /**
+             * Public address of a JPG, PNG or GIF, at least 600px wide. Send one of `image_url`, `video_url` or `media_id`.
+             */
+            image_url?: string;
+            /**
+             * Public address of the video file itself (MP4 or MOV). Pages of video sites and file-sharing links do not work.
+             */
+            video_url?: string;
+            /**
+             * A file you already have: an id from `GET /media` (this workspace) or `GET /ads/media` (the ad account's Meta library).
+             */
+            media_id?: string;
+            /**
+             * Cover of a video. Without one, Meta's own is used.
+             */
+            cover_image_url?: string;
+            /**
+             * Cover of a video from `GET /ads/media`, instead of `cover_image_url`.
+             */
+            cover_media_id?: string;
+            headline?: string;
+            description?: string;
+            cta?: 'LEARN_MORE' | 'SHOP_NOW' | 'SIGN_UP' | 'BOOK_NOW' | 'CONTACT_US' | 'DOWNLOAD' | 'GET_OFFER' | 'SUBSCRIBE' | 'ORDER_NOW' | 'APPLY_NOW' | 'GET_QUOTE' | 'WATCH_MORE';
+            destination_url?: string;
+        }>;
+        primary_text?: string;
+        headline?: string;
+        description?: string;
+        /**
+         * Several texts for Meta to test, up to 5. Single image ads only; other ads use the first.
+         */
+        primary_texts?: Array<string>;
+        /**
+         * Several headlines, up to 5. Single image ads only; other ads use the first.
+         */
+        headlines?: Array<string>;
+        /**
+         * Several descriptions, up to 5. Single image ads only; other ads use the first.
+         */
+        descriptions?: Array<string>;
+        cta?: 'LEARN_MORE' | 'SHOP_NOW' | 'SIGN_UP' | 'BOOK_NOW' | 'CONTACT_US' | 'DOWNLOAD' | 'GET_OFFER' | 'SUBSCRIBE' | 'ORDER_NOW' | 'APPLY_NOW' | 'GET_QUOTE' | 'WATCH_MORE';
+        destination_url?: string;
+        /**
+         * Tags added to the link.
+         */
+        url_tags?: string;
+    };
+    path: {
+        /**
+         * Ad ID
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/ads/ads/{id}';
+};
+
+export type UpdateAdErrors = {
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type UpdateAdError = UpdateAdErrors[keyof UpdateAdErrors];
+
+export type UpdateAdResponses = {
+    /**
+     * Name changed
+     */
+    200: {
+        success?: true;
+        data?: {
+            updated?: boolean;
+        };
+        meta?: RequestMeta;
+    };
+    /**
+     * New content queued
+     */
+    202: {
+        success?: true;
+        data?: {
+            launch_id?: number;
+            status?: string;
+            ads?: number;
+            /**
+             * For example, that only the first headline is used because the ad has a story version.
+             */
+            warnings?: Array<string>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type UpdateAdResponse = UpdateAdResponses[keyof UpdateAdResponses];
 
 export type PauseAdData = {
     body?: {
