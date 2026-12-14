@@ -131,6 +131,13 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/ad-sets/test-id');
   });
 
+  it('ads.updateSet -> PATCH /ads/ad-sets/{id}', async () => {
+    const { client, calls } = mockClient();
+    await client.ads.updateSet('test-id', {} as never);
+    expect(calls[0].method).toBe('PATCH');
+    expect(calls[0].path).toBe('/ads/ad-sets/test-id');
+  });
+
   it('ads.deleteSet -> DELETE /ads/ad-sets/{id}', async () => {
     const { client, calls } = mockClient();
     await client.ads.deleteSet('test-id');

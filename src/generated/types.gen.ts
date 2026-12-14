@@ -18622,6 +18622,10 @@ export type CreateAdCampaignData = {
             phone_number?: string;
             [key: string]: unknown | string | boolean | Array<string> | ('' | 'messenger') | undefined;
         };
+        /**
+         * Meta only. `campaign` puts the budget on the campaign (Advantage campaign budget); by default it is on the ad set.
+         */
+        budget_level?: 'campaign' | 'ad_sets';
     };
     path?: never;
     query?: never;
@@ -18761,6 +18765,17 @@ export type UpdateAdCampaignData = {
          * YYYY-MM-DD, the last day it runs. Empty removes the end date (not with a lifetime budget).
          */
         end_date?: string;
+        /**
+         * Meta only. Move the budget to the campaign or to its ad sets.
+         */
+        budget_level?: 'campaign' | 'ad_sets';
+        /**
+         * With `budget_level: ad_sets`, the budget of every ad set of the campaign.
+         */
+        ad_set_budgets?: Array<{
+            id: number;
+            amount: number;
+        }>;
     };
     path: {
         /**
@@ -19168,12 +19183,140 @@ export type GetAdSetResponses = {
             conversions?: number;
             cpa?: number;
             platform?: string;
+            /**
+             * Meta ad sets only, like every field below. In Meta's own format.
+             */
+            targeting?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * The cap, in the ad account's currency.
+             */
+            bid_amount?: number | null;
+            optimization_goal?: string | null;
+            /**
+             * The ad set's own on / off switch.
+             */
+            on?: boolean | null;
+            meta_status?: string | null;
+            /**
+             * Why the fields above are empty.
+             */
+            live_note?: string | null;
         };
         meta?: RequestMeta;
     };
 };
 
 export type GetAdSetResponse = GetAdSetResponses[keyof GetAdSetResponses];
+
+export type UpdateAdSetData = {
+    body: {
+        name?: string;
+        /**
+         * In the ad account's currency.
+         */
+        budget_amount?: number;
+        /**
+         * Only the parts to change.
+         */
+        targeting?: {
+            /**
+             * Countries, by name or two-letter code. Replaces every place the ad set has now.
+             */
+            locations?: Array<string>;
+            /**
+             * 18 to 65.
+             */
+            age_min?: number;
+            /**
+             * 18 to 65; 65 means 65 and over.
+             */
+            age_max?: number;
+            gender?: 'all' | 'male' | 'female';
+            /**
+             * Empty list: all languages.
+             */
+            languages?: Array<string>;
+            /**
+             * Names, or {id, name} from `GET /ads/targeting-search`. Empty list: none.
+             */
+            interests?: Array<string | {
+                id?: string;
+                name?: string;
+            }>;
+            /**
+             * `desktop`, `mobile`, `tablet`. Empty list: all.
+             */
+            devices?: Array<string>;
+            /**
+             * Reach only these saved audiences: `platform_audience_id` from `GET /ads/audiences`. Empty list: none.
+             */
+            custom_audiences?: Array<string>;
+            /**
+             * Never reach these saved audiences. Empty list: none.
+             */
+            excluded_custom_audiences?: Array<string>;
+            /**
+             * Advantage+ audience. When on, Meta treats ages, gender and interests as suggestions.
+             */
+            advantage_audience?: boolean;
+        };
+        /**
+         * Where the ads show. Replaces the placements it has now. Empty list: Meta's automatic placements.
+         */
+        placements?: Array<'fb_feed' | 'ig_feed' | 'fb_stories' | 'fb_reels' | 'ig_explore' | 'audience_network' | 'messenger' | 'marketplace' | 'right_column' | 'search' | 'video_feeds'>;
+        /**
+         * `cost_cap` and `bid_cap` need `bid_amount`; `roas_goal` needs `roas_target`. `roas_goal` and `highest_value` need a pixel tracking purchases.
+         */
+        bid_strategy?: 'highest_volume' | 'highest_value' | 'cost_cap' | 'bid_cap' | 'roas_goal';
+        /**
+         * In the ad account's currency. Alone, it changes the amount of the cap the ad set has.
+         */
+        bid_amount?: number;
+        /**
+         * 2 means twice the ad spend back.
+         */
+        roas_target?: number;
+    };
+    path: {
+        /**
+         * Ad set ID
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/ads/ad-sets/{id}';
+};
+
+export type UpdateAdSetErrors = {
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type UpdateAdSetError = UpdateAdSetErrors[keyof UpdateAdSetErrors];
+
+export type UpdateAdSetResponses = {
+    /**
+     * Updated
+     */
+    200: {
+        success?: true;
+        data?: {
+            updated?: boolean;
+            warnings?: Array<string>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type UpdateAdSetResponse = UpdateAdSetResponses[keyof UpdateAdSetResponses];
 
 export type PauseAdSetData = {
     body?: {

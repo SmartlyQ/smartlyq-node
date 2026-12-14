@@ -91,6 +91,11 @@ export class AdsResource {
     return this._client.request('GET', `/ads/ad-sets/${encodeURIComponent(id)}`, { options });
   }
 
+  /** Update an ad set `PATCH /ads/ad-sets/{id}` */
+  updateSet(id: string, body: t.UpdateAdSetData['body'], options?: RequestOptions): Promise<t.UpdateAdSetResponses[keyof t.UpdateAdSetResponses]> {
+    return this._client.request('PATCH', `/ads/ad-sets/${encodeURIComponent(id)}`, { body, options });
+  }
+
   /** Delete an ad set `DELETE /ads/ad-sets/{id}` */
   deleteSet(id: string, options?: RequestOptions): Promise<t.DeleteAdSetResponses[keyof t.DeleteAdSetResponses]> {
     return this._client.request('DELETE', `/ads/ad-sets/${encodeURIComponent(id)}`, { options });
