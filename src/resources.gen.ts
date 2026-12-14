@@ -1256,16 +1256,6 @@ export class MediaResource {
     return this._client.request('POST', `/media/${encodeURIComponent(mediaId)}/confirm`, { options });
   }
 
-  /** Create an upload link `POST /media/upload-links` */
-  createUploadLink(options?: RequestOptions): Promise<t.CreateMediaUploadLinkResponses[keyof t.CreateMediaUploadLinkResponses]> {
-    return this._client.request('POST', '/media/upload-links', { options });
-  }
-
-  /** Get the files of an upload link `GET /media/upload-links/{id}` */
-  getUploadLink(id: string, options?: RequestOptions): Promise<t.GetMediaUploadLinkResponses[keyof t.GetMediaUploadLinkResponses]> {
-    return this._client.request('GET', `/media/upload-links/${encodeURIComponent(id)}`, { options });
-  }
-
   /** Upload a file directly `POST /media/upload-direct` */
   uploadDirect(body: t.UploadMediaDirectData['body'], options?: RequestOptions): Promise<t.UploadMediaDirectResponses[keyof t.UploadMediaDirectResponses]> {
     return this._client.request('POST', '/media/upload-direct', { body, options });

@@ -1647,20 +1647,6 @@ describe('media', () => {
     expect(calls[0].path).toBe('/media/test-id/confirm');
   });
 
-  it('media.createUploadLink -> POST /media/upload-links', async () => {
-    const { client, calls } = mockClient();
-    await client.media.createUploadLink();
-    expect(calls[0].method).toBe('POST');
-    expect(calls[0].path).toBe('/media/upload-links');
-  });
-
-  it('media.getUploadLink -> GET /media/upload-links/{id}', async () => {
-    const { client, calls } = mockClient();
-    await client.media.getUploadLink('test-id');
-    expect(calls[0].method).toBe('GET');
-    expect(calls[0].path).toBe('/media/upload-links/test-id');
-  });
-
   it('media.uploadDirect -> POST /media/upload-direct', async () => {
     const { client, calls } = mockClient();
     await client.media.uploadDirect({} as never);
