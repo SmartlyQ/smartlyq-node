@@ -19833,6 +19833,32 @@ export type GetAdResponses = {
             cpa?: number;
             platform?: string;
             destination_url?: string;
+            /**
+             * Meta ads only, like every field below.
+             */
+            platform_ad_id?: string;
+            /**
+             * What the ad shows now: `media_id`, `cover_media_id`, `story_media_id`, `cards`, `primary_texts`, `headlines`, `descriptions`, `cta`, `destination_url`, `url_tags`, `page_id`, `instagram_user_id`. Only the ones it has.
+             */
+            content?: {
+                [key: string]: unknown;
+            } | null;
+            /**
+             * Why `content` is empty or incomplete.
+             */
+            content_note?: string | null;
+            /**
+             * The ad's own on / off switch.
+             */
+            on?: boolean | null;
+            /**
+             * Meta's current state of the ad, for example `pending_review`, `adset_paused` or `active`.
+             */
+            meta_status?: string | null;
+            /**
+             * Meta's preview of the ad.
+             */
+            preview_url?: string | null;
         };
         meta?: RequestMeta;
     };
