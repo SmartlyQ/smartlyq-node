@@ -19320,7 +19320,7 @@ export type CreateAdSetAdsData = {
          */
         page_id?: string;
         /**
-         * Optional Instagram account the ads run from.
+         * The Instagram account the ad runs from. Needed for a story version, which also runs on Instagram: when not sent, the account linked to the Facebook Page is used and `warnings` names it.
          */
         instagram_user_id?: string;
         /**
@@ -19928,6 +19928,14 @@ export type UpdateAdData = {
          * Tags added to the link.
          */
         url_tags?: string;
+        /**
+         * The Instagram account the ad runs from. Needed for a story version, which also runs on Instagram: when not sent, the account linked to the Facebook Page is used and `warnings` names it.
+         */
+        instagram_user_id?: string;
+        /**
+         * The Facebook Page the ad runs from. The ad's own Page when not sent.
+         */
+        page_id?: string;
     };
     path: {
         /**
