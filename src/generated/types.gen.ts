@@ -20002,6 +20002,12 @@ export type GetAdResponses = {
              * Meta's preview of the ad.
              */
             preview_url?: string | null;
+            /**
+             * An address to look at each file in `content`, by its `media_id`: the image itself, or the cover of a video. Meta's addresses expire, so keep the id.
+             */
+            media_urls?: {
+                [key: string]: string;
+            } | null;
         };
         meta?: RequestMeta;
     };
