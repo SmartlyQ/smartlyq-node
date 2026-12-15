@@ -18452,6 +18452,10 @@ export type ListAdCampaignsResponses = {
     200: {
         success?: true;
         data?: Array<{
+            /**
+             * The ad account it belongs to. Null on an old row synced before accounts were stored.
+             */
+            ad_account_id?: string | null;
             id?: number;
             name?: string;
             platform?: 'meta' | 'google' | 'tiktok' | 'linkedin';
@@ -19022,6 +19026,10 @@ export type ListAdSetsResponses = {
     200: {
         success?: true;
         data?: Array<{
+            /**
+             * The ad account it belongs to. Null on an old row synced before accounts were stored.
+             */
+            ad_account_id?: string | null;
             id?: number;
             campaign_id?: number;
             name?: string;
@@ -19111,6 +19119,14 @@ export type GetAdSetResponses = {
     200: {
         success?: true;
         data?: {
+            /**
+             * Meta: where it shows now, in the names `PATCH /ads/ad-sets/{id}` takes, so they can be sent back as they were. Empty: Meta's automatic placements. Null when Meta could not be read.
+             */
+            placements?: Array<string> | null;
+            /**
+             * Meta: true when it also shows in places those names do not cover (set up in Ads Manager); sending `placements` would replace them.
+             */
+            other_placements?: boolean | null;
             id?: number;
             campaign_id?: number;
             name?: string;
@@ -19702,6 +19718,10 @@ export type ListAdsResponses = {
     200: {
         success?: true;
         data?: Array<{
+            /**
+             * The ad account it belongs to. Null on an old row synced before accounts were stored.
+             */
+            ad_account_id?: string | null;
             id?: number;
             ad_set_id?: number;
             campaign_id?: number;
