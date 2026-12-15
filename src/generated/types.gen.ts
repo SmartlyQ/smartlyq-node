@@ -18429,6 +18429,10 @@ export type ListAdCampaignsData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Only this ad account (with or without `act_`), from `GET /ads/accounts`.
+         */
+        ad_account_id?: string;
         status?: string;
         platform?: 'meta' | 'google' | 'tiktok' | 'linkedin';
         /**
@@ -18991,6 +18995,14 @@ export type ListAdSetsData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Only this campaign's (our `id` from `GET /ads/campaigns`).
+         */
+        campaign_id?: number;
+        /**
+         * Only this ad account (with or without `act_`), from `GET /ads/accounts`.
+         */
+        ad_account_id?: string;
         status?: string;
         platform?: 'meta' | 'google' | 'tiktok' | 'linkedin';
         /**
@@ -19192,11 +19204,11 @@ export type UpdateAdSetData = {
             advantage_audience?: boolean;
         };
         /**
-         * Where the ads show. Replaces the placements it has now. Empty list: Meta's automatic placements.
+         * Where the ads show. Replaces the placements it has now. Empty list: Meta's automatic placements. `fb_*` are Facebook (`fb_stories`, `fb_reels`: Facebook Stories and Reels), `ig_*` Instagram (`ig_feed`, `ig_stories`, `ig_reels`, `ig_explore`).
          */
-        placements?: Array<'fb_feed' | 'ig_feed' | 'fb_stories' | 'fb_reels' | 'ig_explore' | 'audience_network' | 'messenger' | 'marketplace' | 'right_column' | 'search' | 'video_feeds'>;
+        placements?: Array<'fb_feed' | 'ig_feed' | 'fb_stories' | 'fb_reels' | 'ig_stories' | 'ig_reels' | 'ig_explore' | 'audience_network' | 'messenger' | 'marketplace' | 'right_column' | 'search' | 'video_feeds'>;
         /**
-         * `cost_cap` and `bid_cap` need `bid_amount`; `roas_goal` needs `roas_target`. `roas_goal` and `highest_value` need a pixel tracking purchases.
+         * `cost_cap` and `bid_cap` need `bid_amount`; `roas_goal` needs `roas_target`. `roas_goal` and `highest_value` need a pixel tracking purchases. When the budget is on the campaign, Meta does not let the campaign switch to `roas_goal`: move the budget to the ad sets first, or make a new campaign with the ROAS goal.
          */
         bid_strategy?: 'highest_volume' | 'highest_value' | 'cost_cap' | 'bid_cap' | 'roas_goal';
         /**
@@ -19658,6 +19670,18 @@ export type ListAdsData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Only this campaign's (our `id` from `GET /ads/campaigns`).
+         */
+        campaign_id?: number;
+        /**
+         * Only this ad set's ads (our `id` from `GET /ads/ad-sets`).
+         */
+        ad_set_id?: number;
+        /**
+         * Only this ad account (with or without `act_`), from `GET /ads/accounts`.
+         */
+        ad_account_id?: string;
         status?: string;
         platform?: 'meta' | 'google' | 'tiktok' | 'linkedin';
         /**
