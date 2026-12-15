@@ -12239,6 +12239,10 @@ export type ActivateAutomationErrors = {
      */
     401: ErrorResponse;
     /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
      * Resource not found
      */
     404: ErrorResponse;
@@ -12385,6 +12389,10 @@ export type DuplicateAutomationErrors = {
      */
     401: ErrorResponse;
     /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
      * Resource not found
      */
     404: ErrorResponse;
@@ -12527,6 +12535,10 @@ export type RestoreAutomationVersionErrors = {
      * Missing or invalid API key
      */
     401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
     /**
      * Resource not found
      */
@@ -20321,6 +20333,10 @@ export type ListAdAudiencesData = {
     body?: never;
     path?: never;
     query?: {
+        /**
+         * Only this ad account's saved audiences (with or without `act_`), from `GET /ads/accounts`.
+         */
+        ad_account_id?: string;
         type?: 'custom' | 'lookalike' | 'retargeting';
         page?: number;
         per_page?: number;
@@ -20335,6 +20351,10 @@ export type ListAdAudiencesResponses = {
     200: {
         success?: true;
         data?: Array<{
+            /**
+             * The ad account it belongs to. Null on an old row synced before accounts were stored.
+             */
+            ad_account_id?: string | null;
             id?: number;
             /**
              * The platform's own audience id. Empty while the audience exists only here.
