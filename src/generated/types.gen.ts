@@ -19136,6 +19136,13 @@ export type GetAdSetResponses = {
              */
             placements?: Array<string> | null;
             /**
+             * Meta: the languages it targets, Meta's number (`targeting.locales`) with its name. Empty: every language. A name shows as `#39` when Meta did not give the list.
+             */
+            languages?: Array<{
+                id?: number;
+                name?: string;
+            }> | null;
+            /**
              * Meta: true when it also shows in places those names do not cover (set up in Ads Manager); sending `placements` would replace them.
              */
             other_placements?: boolean | null;
