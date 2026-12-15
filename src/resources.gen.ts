@@ -261,6 +261,11 @@ export class AdsResource {
     return this._client.request('GET', '/ads/targeting-search', { query, options });
   }
 
+  /** List the Facebook Pages of an ad account `GET /ads/pages` */
+  listPages(query?: t.ListAdPagesData['query'], options?: RequestOptions): Promise<t.ListAdPagesResponses[keyof t.ListAdPagesResponses]> {
+    return this._client.request('GET', '/ads/pages', { query, options });
+  }
+
   /** List a Page's organic posts `GET /ads/pages/{page_id}/posts` */
   listPagePosts(pageId: string, query?: t.ListAdPagePostsData['query'], options?: RequestOptions): Promise<t.ListAdPagePostsResponses[keyof t.ListAdPagePostsResponses]> {
     return this._client.request('GET', `/ads/pages/${encodeURIComponent(pageId)}/posts`, { query, options });

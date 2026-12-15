@@ -19435,6 +19435,13 @@ export type DuplicateAdSetResponse = DuplicateAdSetResponses[keyof DuplicateAdSe
 export type CreateAdSetAdsData = {
     body: {
         /**
+         * Up to 4 links shown under the ad, each with its own label (at most 60 characters). For all ads of this call; single image or video ads only, without a story version or cards.
+         */
+        sitelinks?: Array<{
+            label: string;
+            url: string;
+        }>;
+        /**
          * The Facebook Page the ads run from. Required unless a Page is saved in the ad account's launch settings.
          */
         page_id?: string;
@@ -19952,6 +19959,13 @@ export type GetAdResponses = {
     200: {
         success?: true;
         data?: {
+            /**
+             * Meta: its sitelinks, in the shape PATCH takes, also when its content cannot be shown. Empty: none. Null when Meta did not show them.
+             */
+            sitelinks?: Array<{
+                label?: string;
+                url?: string;
+            }> | null;
             id?: number;
             ad_set_id?: number;
             campaign_id?: number;
@@ -20009,6 +20023,13 @@ export type GetAdResponse = GetAdResponses[keyof GetAdResponses];
 
 export type UpdateAdData = {
     body: {
+        /**
+         * Replaces the ad's sitelinks with up to 4 (labels at most 60 characters); an empty list removes them; leave it out to keep them, also more than 4 set in Ads Manager. Single image or video ads only.
+         */
+        sitelinks?: Array<{
+            label: string;
+            url: string;
+        }>;
         /**
          * Name of the ad in Ads Manager.
          */
@@ -21026,6 +21047,54 @@ export type AdTargetingSearchResponses = {
 };
 
 export type AdTargetingSearchResponse = AdTargetingSearchResponses[keyof AdTargetingSearchResponses];
+
+export type ListAdPagesData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * A connected ad account (with or without `act_`), from `GET /ads/accounts`. Default: the workspace's default ad account.
+         */
+        ad_account_id?: string;
+    };
+    url: '/ads/pages';
+};
+
+export type ListAdPagesResponses = {
+    /**
+     * Pages
+     */
+    200: {
+        success?: true;
+        data?: {
+            ad_account_id?: string;
+            pages?: Array<{
+                /**
+                 * The page_id the ads calls take.
+                 */
+                id?: string;
+                name?: string;
+                /**
+                 * The Instagram account linked to the Page; null when none.
+                 */
+                instagram?: {
+                    /**
+                     * The instagram_user_id the ads calls take.
+                     */
+                    id?: string;
+                    username?: string;
+                } | null;
+            }>;
+            /**
+             * Only when the list is empty: what to do so Meta shares the Pages.
+             */
+            note?: string;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type ListAdPagesResponse = ListAdPagesResponses[keyof ListAdPagesResponses];
 
 export type ListAdPagePostsData = {
     body?: never;

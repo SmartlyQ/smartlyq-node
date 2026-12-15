@@ -369,6 +369,13 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/targeting-search');
   });
 
+  it('ads.listPages -> GET /ads/pages', async () => {
+    const { client, calls } = mockClient();
+    await client.ads.listPages();
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/pages');
+  });
+
   it('ads.listPagePosts -> GET /ads/pages/{page_id}/posts', async () => {
     const { client, calls } = mockClient();
     await client.ads.listPagePosts('test-id');
