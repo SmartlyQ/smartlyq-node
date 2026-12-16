@@ -509,13 +509,13 @@ export type CommunityPlatformOptions = {
 };
 
 /**
- * TikTok options. TikTok requires the person posting to choose who can see the post, so `visibility` is required for every post that includes TikTok; without it the post is refused with VALIDATION_ERROR. `branded_content` cannot be combined with `visibility: private`.
+ * TikTok options. TikTok requires the person posting to choose who can see the post, so `visibility` is required for every post that includes TikTok; without it the post is refused with VALIDATION_ERROR. `branded_content` cannot be combined with `visibility: private`. Right before each TikTok post the account's own TikTok settings are read: a `visibility` TikTok does not offer that account fails the post with the choices it does offer, comments, duets and stitches the account switched off stay off, and the post stops when TikTok says the account cannot post right now.
  */
 export type TikTokPlatformOptions = {
     /**
-     * Who can view: everyone, friends, or only the account (private).
+     * Who can view: everyone, followers, friends, or only the account (private). A private TikTok account offers followers instead of everyone; GET /social/accounts/{account_id}/tiktok/creator-info lists each account's choices.
      */
-    visibility: 'public' | 'friends' | 'private';
+    visibility: 'public' | 'followers' | 'friends' | 'private';
     /**
      * video (default) or photo for a photo post.
      */
@@ -556,7 +556,7 @@ export type TikTokPlatformOptions = {
      * Photo posts: let TikTok add recommended music.
      */
     auto_add_music?: boolean;
-    [key: string]: unknown | ('public' | 'friends' | 'private') | ('video' | 'photo') | boolean | string | number | undefined;
+    [key: string]: unknown | ('public' | 'followers' | 'friends' | 'private') | ('video' | 'photo') | boolean | string | number | undefined;
 };
 
 /**
@@ -10997,6 +10997,10 @@ export type TiktokCreatorInfoResponses = {
             duet_disabled?: boolean;
             stitch_disabled?: boolean;
             max_video_post_duration_sec?: number;
+            /**
+             * true: the account can post now (otherwise the answer is 429).
+             */
+            can_post?: boolean;
         };
         meta?: RequestMeta;
     };
