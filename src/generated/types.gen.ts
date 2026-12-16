@@ -636,6 +636,14 @@ export type PostResult = {
 };
 
 export type SocialPost = {
+    /**
+     * Only on PATCH, and only true: the workspace needs posts approved and the edit was saved as waiting for approval (approval_status pending) because the key's person may not approve posts.
+     */
+    approval_required?: boolean;
+    /**
+     * Present with approval_required: says the post was sent for approval.
+     */
+    message?: string;
     id?: number;
     content?: string;
     platforms?: Array<string>;
@@ -752,6 +760,18 @@ export type SocialPost = {
 };
 
 export type SocialPostCreateResult = {
+    /**
+     * pending when the post was saved as waiting for approval.
+     */
+    approval_status?: string;
+    /**
+     * Only true: the workspace needs posts approved and the post was saved as waiting for approval instead of being published or scheduled, because the key's person may not approve posts.
+     */
+    approval_required?: boolean;
+    /**
+     * Present with approval_required: says the post was sent for approval.
+     */
+    message?: string;
     post_id?: number;
     /**
      * published | partially_published | failed for publish-now; scheduled for a scheduled post.
