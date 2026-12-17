@@ -71,6 +71,11 @@ export class AdsResource {
     return this._client.request('POST', `/ads/campaigns/${encodeURIComponent(id)}/duplicate`, { options });
   }
 
+  /** Add an ad set to a campaign `POST /ads/campaigns/{id}/ad-sets` */
+  createAdSet(id: string, body: t.CreateAdSetData['body'], options?: RequestOptions): Promise<t.CreateAdSetResponses[keyof t.CreateAdSetResponses]> {
+    return this._client.request('POST', `/ads/campaigns/${encodeURIComponent(id)}/ad-sets`, { body, options });
+  }
+
   /** Archive a campaign `POST /ads/campaigns/{id}/archive` */
   archiveCampaign(id: string, options?: RequestOptions): Promise<t.ArchiveAdCampaignResponses[keyof t.ArchiveAdCampaignResponses]> {
     return this._client.request('POST', `/ads/campaigns/${encodeURIComponent(id)}/archive`, { options });
@@ -117,7 +122,7 @@ export class AdsResource {
   }
 
   /** Add ads to an ad set `POST /ads/ad-sets/{id}/ads` */
-  createSet(id: string, body: t.CreateAdSetAdsData['body'], options?: RequestOptions): Promise<t.CreateAdSetAdsResponses[keyof t.CreateAdSetAdsResponses]> {
+  createAdSetAds(id: string, body: t.CreateAdSetAdsData['body'], options?: RequestOptions): Promise<t.CreateAdSetAdsResponses[keyof t.CreateAdSetAdsResponses]> {
     return this._client.request('POST', `/ads/ad-sets/${encodeURIComponent(id)}/ads`, { body, options });
   }
 

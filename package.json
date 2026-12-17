@@ -1,6 +1,6 @@
 {
   "name": "@smartlyqofficial/node",
-  "version": "0.1.107",
+  "version": "0.1.108",
   "description": "Official Node.js SDK for the SmartlyQ API - social posting, AI content generation, SEO, CRM, and more.",
   "keywords": [
     "smartlyq",

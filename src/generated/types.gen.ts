@@ -2513,7 +2513,7 @@ export type SeoSerpData = {
          */
         device?: 'desktop' | 'mobile';
         /**
-         * Number of results to fetch.
+         * Number of results to fetch, up to 30 (Google shows at most 3 pages without signing in). A higher value is treated as 30.
          */
         depth?: number;
     };
@@ -18929,6 +18929,138 @@ export type DuplicateAdCampaignResponses = {
 };
 
 export type DuplicateAdCampaignResponse = DuplicateAdCampaignResponses[keyof DuplicateAdCampaignResponses];
+
+export type CreateAdSetData = {
+    body: {
+        /**
+         * Name of the new ad set.
+         */
+        name: string;
+        /**
+         * One of this campaign's ad sets (its `id` from `GET /ads/ad-sets`). The new ad set starts with its settings.
+         */
+        from_ad_set_id: number;
+        /**
+         * Also copy that ad set's ads, up to 3. With more, the ad set is added without them and `warnings` says so.
+         */
+        copy_ads?: boolean;
+        /**
+         * Only when the campaign's budget is on its ad sets: the new ad set's budget. Left out, it keeps the budget of the ad set it starts from.
+         */
+        budget_amount?: number;
+        /**
+         * Only the parts to change.
+         */
+        targeting?: {
+            /**
+             * Countries, by name or two-letter code. Replaces every place the ad set has now.
+             */
+            locations?: Array<string>;
+            /**
+             * 18 to 65.
+             */
+            age_min?: number;
+            /**
+             * 18 to 65; 65 means 65 and over.
+             */
+            age_max?: number;
+            gender?: 'all' | 'male' | 'female';
+            /**
+             * Empty list: all languages.
+             */
+            languages?: Array<string>;
+            /**
+             * Names, or {id, name} from `GET /ads/targeting-search`. Empty list: none.
+             */
+            interests?: Array<string | {
+                id?: string;
+                name?: string;
+            }>;
+            /**
+             * `desktop`, `mobile`, `tablet`. Empty list: all.
+             */
+            devices?: Array<string>;
+            /**
+             * Reach only these saved audiences: `platform_audience_id` from `GET /ads/audiences`. Empty list: none.
+             */
+            custom_audiences?: Array<string>;
+            /**
+             * Never reach these saved audiences. Empty list: none.
+             */
+            excluded_custom_audiences?: Array<string>;
+            /**
+             * Advantage+ audience. When on, Meta treats ages, gender and interests as suggestions.
+             */
+            advantage_audience?: boolean;
+        };
+        /**
+         * Where the ads show. Replaces the placements it has now. Empty list: Meta's automatic placements. `fb_*` are Facebook (`fb_stories`, `fb_reels`: Facebook Stories and Reels), `ig_*` Instagram (`ig_feed`, `ig_stories`, `ig_reels`, `ig_explore`).
+         */
+        placements?: Array<'fb_feed' | 'ig_feed' | 'fb_stories' | 'fb_reels' | 'ig_stories' | 'ig_reels' | 'ig_explore' | 'audience_network' | 'messenger' | 'marketplace' | 'right_column' | 'search' | 'video_feeds'>;
+        /**
+         * `cost_cap` and `bid_cap` need `bid_amount`; `roas_goal` needs `roas_target`. `roas_goal` and `highest_value` need a pixel tracking purchases. When the budget is on the campaign, Meta does not let the campaign switch to `roas_goal`: move the budget to the ad sets first, or make a new campaign with the ROAS goal.
+         */
+        bid_strategy?: 'highest_volume' | 'highest_value' | 'cost_cap' | 'bid_cap' | 'roas_goal';
+        /**
+         * In the ad account's currency. Alone, it changes the amount of the cap the ad set has.
+         */
+        bid_amount?: number;
+        /**
+         * 2 means twice the ad spend back.
+         */
+        roas_target?: number;
+    };
+    path: {
+        /**
+         * Campaign ID
+         */
+        id: number;
+    };
+    query?: never;
+    url: '/ads/campaigns/{id}/ad-sets';
+};
+
+export type CreateAdSetErrors = {
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+};
+
+export type CreateAdSetError = CreateAdSetErrors[keyof CreateAdSetErrors];
+
+export type CreateAdSetResponses = {
+    /**
+     * Added, paused
+     */
+    201: {
+        success?: true;
+        data?: {
+            /**
+             * The new ad set.
+             */
+            id?: number;
+            platform_adset_id?: string;
+            status?: 'paused';
+            /**
+             * Whether the ads of the ad set it started from were copied with it.
+             */
+            ads_copied?: boolean;
+            warnings?: Array<string>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type CreateAdSetResponse = CreateAdSetResponses[keyof CreateAdSetResponses];
 
 export type ArchiveAdCampaignData = {
     body?: never;

@@ -103,6 +103,13 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/campaigns/test-id/duplicate');
   });
 
+  it('ads.createAdSet -> POST /ads/campaigns/{id}/ad-sets', async () => {
+    const { client, calls } = mockClient();
+    await client.ads.createAdSet('test-id', {} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/ads/campaigns/test-id/ad-sets');
+  });
+
   it('ads.archiveCampaign -> POST /ads/campaigns/{id}/archive', async () => {
     const { client, calls } = mockClient();
     await client.ads.archiveCampaign('test-id');
@@ -166,9 +173,9 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/ad-sets/test-id/duplicate');
   });
 
-  it('ads.createSet -> POST /ads/ad-sets/{id}/ads', async () => {
+  it('ads.createAdSetAds -> POST /ads/ad-sets/{id}/ads', async () => {
     const { client, calls } = mockClient();
-    await client.ads.createSet('test-id', {} as never);
+    await client.ads.createAdSetAds('test-id', {} as never);
     expect(calls[0].method).toBe('POST');
     expect(calls[0].path).toBe('/ads/ad-sets/test-id/ads');
   });
