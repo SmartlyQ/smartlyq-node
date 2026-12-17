@@ -256,6 +256,11 @@ export class AdsResource {
     return this._client.request('POST', '/ads/sync', { options });
   }
 
+  /** Rank results over any dates or all time `GET /ads/results` */
+  getResults(query?: t.GetAdResultsData['query'], options?: RequestOptions): Promise<t.GetAdResultsResponses[keyof t.GetAdResultsResponses]> {
+    return this._client.request('GET', '/ads/results', { query, options });
+  }
+
   /** Ads performance analytics `GET /ads/analytics` */
   analytics(query?: t.AdAnalyticsData['query'], options?: RequestOptions): Promise<t.AdAnalyticsResponses[keyof t.AdAnalyticsResponses]> {
     return this._client.request('GET', '/ads/analytics', { query, options });

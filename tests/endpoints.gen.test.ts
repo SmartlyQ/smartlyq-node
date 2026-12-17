@@ -362,6 +362,13 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/sync');
   });
 
+  it('ads.getResults -> GET /ads/results', async () => {
+    const { client, calls } = mockClient();
+    await client.ads.getResults();
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/results');
+  });
+
   it('ads.analytics -> GET /ads/analytics', async () => {
     const { client, calls } = mockClient();
     await client.ads.analytics();

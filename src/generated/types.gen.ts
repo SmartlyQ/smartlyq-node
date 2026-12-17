@@ -21103,6 +21103,146 @@ export type SyncAdAccountsResponses = {
 
 export type SyncAdAccountsResponse = SyncAdAccountsResponses[keyof SyncAdAccountsResponses];
 
+export type GetAdResultsData = {
+    body?: never;
+    path?: never;
+    query?: {
+        /**
+         * A Meta ad account this workspace tracks. Default: its default one.
+         */
+        ad_account_id?: string;
+        /**
+         * What to rank.
+         */
+        level?: 'ad' | 'ad_set' | 'campaign';
+        /**
+         * With `date_to`. Leave both out for all time.
+         */
+        date_from?: string;
+        /**
+         * With `date_from`.
+         */
+        date_to?: string;
+        /**
+         * Highest first.
+         */
+        sort?: 'purchase_value' | 'purchases' | 'spend' | 'leads' | 'roas' | 'impressions' | 'clicks';
+        /**
+         * How many to list.
+         */
+        limit?: number;
+        /**
+         * Only this campaign (our id).
+         */
+        campaign_id?: number;
+        /**
+         * Only this ad set (our id).
+         */
+        ad_set_id?: number;
+    };
+    url: '/ads/results';
+};
+
+export type GetAdResultsErrors = {
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+};
+
+export type GetAdResultsError = GetAdResultsErrors[keyof GetAdResultsErrors];
+
+export type GetAdResultsResponses = {
+    /**
+     * Ranked results
+     */
+    200: {
+        success?: true;
+        data?: {
+            results?: Array<{
+                /**
+                 * Our id (as in `GET /ads/ads`, `/ad-sets`, `/campaigns`); null when it is not synced here.
+                 */
+                id?: number | null;
+                /**
+                 * Meta's id.
+                 */
+                platform_id?: string;
+                name?: string;
+                /**
+                 * For ads and ad sets.
+                 */
+                campaign_name?: string | null;
+                /**
+                 * For ads.
+                 */
+                ad_set_name?: string | null;
+                /**
+                 * In the ad account currency.
+                 */
+                spend?: number;
+                impressions?: number;
+                clicks?: number;
+                purchases?: number;
+                /**
+                 * Sales value Meta attributes to it, in the ad account currency.
+                 */
+                purchase_value?: number;
+                leads?: number;
+                /**
+                 * purchase_value / spend; null without spend.
+                 */
+                roas?: number | null;
+                cost_per_purchase?: number | null;
+            }>;
+            summary?: {
+                ad_account_id?: string;
+                level?: 'ad' | 'ad_set' | 'campaign';
+                sort?: string;
+                period?: 'all_time' | 'dates';
+                /**
+                 * The first day Meta had results for (all time), or the date sent.
+                 */
+                date_from?: string | null;
+                date_to?: string | null;
+                /**
+                 * How many Meta returned in all.
+                 */
+                rows_with_results?: number;
+                totals?: {
+                    /**
+                     * In the ad account currency.
+                     */
+                    spend?: number;
+                    impressions?: number;
+                    clicks?: number;
+                    purchases?: number;
+                    /**
+                     * Sales value Meta attributes to it, in the ad account currency.
+                     */
+                    purchase_value?: number;
+                    leads?: number;
+                    /**
+                     * purchase_value / spend; null without spend.
+                     */
+                    roas?: number | null;
+                };
+            };
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetAdResultsResponse = GetAdResultsResponses[keyof GetAdResultsResponses];
+
 export type AdAnalyticsData = {
     body?: never;
     path?: never;
