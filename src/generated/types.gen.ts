@@ -19466,6 +19466,10 @@ export type CreateAdSetAdsData = {
             url: string;
         }>;
         /**
+         * The short address shown on the ad instead of the link, such as `example.com/spring` (at most 100 characters, one line). For all ads of this call; Meta asks that it match the page the ad opens. Video ads without a story version show none: a call with only such ads is refused, and a mix says so in `warnings`.
+         */
+        display_link?: string;
+        /**
          * The Facebook Page the ads run from. Required unless a Page is saved in the ad account's launch settings.
          */
         page_id?: string;
@@ -19990,6 +19994,10 @@ export type GetAdResponses = {
                 label?: string;
                 url?: string;
             }> | null;
+            /**
+             * Meta: the short address shown on the ad, in the shape PATCH takes. Empty: none set, so Meta shows the bare domain. Null when Meta did not show it.
+             */
+            display_link?: string | null;
             id?: number;
             ad_set_id?: number;
             campaign_id?: number;
@@ -20054,6 +20062,10 @@ export type UpdateAdData = {
             label: string;
             url: string;
         }>;
+        /**
+         * Replaces the short address shown on the ad, such as `example.com/spring` (at most 100 characters, one line); an empty string removes it; leave it out to keep it. When `destination_url` moves to another site, the old one is dropped unless you send a new one. Video ads without a story version show none.
+         */
+        display_link?: string;
         /**
          * Name of the ad in Ads Manager.
          */
