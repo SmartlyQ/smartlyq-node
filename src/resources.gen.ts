@@ -1401,6 +1401,21 @@ export class SeoResource {
     return this._client.request('POST', '/seo/serp', { body, options });
   }
 
+  /** YouTube search results `POST /seo/youtube-serp` */
+  youtubeSerp(body: t.SeoYoutubeSerpData['body'], options?: RequestOptions): Promise<t.SeoYoutubeSerpResponses[keyof t.SeoYoutubeSerpResponses]> {
+    return this._client.request('POST', '/seo/youtube-serp', { body, options });
+  }
+
+  /** YouTube video details `POST /seo/youtube-video` */
+  youtubeVideo(body: t.SeoYoutubeVideoData['body'], options?: RequestOptions): Promise<t.SeoYoutubeVideoResponses[keyof t.SeoYoutubeVideoResponses]> {
+    return this._client.request('POST', '/seo/youtube-video', { body, options });
+  }
+
+  /** YouTube video transcript `POST /seo/youtube-subtitles` */
+  youtubeSubtitles(body: t.SeoYoutubeSubtitlesData['body'], options?: RequestOptions): Promise<t.SeoYoutubeSubtitlesResponses[keyof t.SeoYoutubeSubtitlesResponses]> {
+    return this._client.request('POST', '/seo/youtube-subtitles', { body, options });
+  }
+
   /** Keyword difficulty `POST /seo/keyword-difficulty` */
   keywordDifficulty(body: t.SeoKeywordDifficultyData['body'], options?: RequestOptions): Promise<t.SeoKeywordDifficultyResponses[keyof t.SeoKeywordDifficultyResponses]> {
     return this._client.request('POST', '/seo/keyword-difficulty', { body, options });

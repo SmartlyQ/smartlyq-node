@@ -2576,6 +2576,263 @@ export type SeoSerpResponses = {
 
 export type SeoSerpResponse = SeoSerpResponses[keyof SeoSerpResponses];
 
+export type SeoYoutubeSerpData = {
+    body: {
+        /**
+         * What to search on YouTube.
+         */
+        keyword: string;
+        /**
+         * Country or place name, for example Greece.
+         */
+        location?: string;
+        /**
+         * Language code, for example el.
+         */
+        language?: string;
+        /**
+         * Device.
+         */
+        device?: 'desktop' | 'mobile';
+        /**
+         * Results to fetch, rounded up to a block of 20 (one charge unit per block). Above 100 is treated as 100.
+         */
+        depth?: number;
+    };
+    path?: never;
+    query?: never;
+    url: '/seo/youtube-serp';
+};
+
+export type SeoYoutubeSerpErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Insufficient credits
+     */
+    402: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type SeoYoutubeSerpError = SeoYoutubeSerpErrors[keyof SeoYoutubeSerpErrors];
+
+export type SeoYoutubeSerpResponses = {
+    /**
+     * YouTube search results in order
+     */
+    200: {
+        success?: true;
+        data?: {
+            keyword?: string;
+            location?: string;
+            language?: string;
+            results_total?: number | null;
+            /**
+             * type video, paid_video, channel or playlist, with position. Videos carry title, video_id, url, channel_name, channel_id, channel_url, description, views, published, timestamp, duration_seconds, is_live, is_shorts, badges; channels carry name, channel_id, url, video_count, is_verified, description; playlists carry title, playlist_id, url, channel_name, videos_count.
+             */
+            items?: Array<{
+                [key: string]: unknown;
+            }>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type SeoYoutubeSerpResponse = SeoYoutubeSerpResponses[keyof SeoYoutubeSerpResponses];
+
+export type SeoYoutubeVideoData = {
+    body: {
+        /**
+         * The YouTube video id (the v= value of its link).
+         */
+        video_id: string;
+        /**
+         * Country or place name.
+         */
+        location?: string;
+        /**
+         * Language code.
+         */
+        language?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/seo/youtube-video';
+};
+
+export type SeoYoutubeVideoErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Insufficient credits
+     */
+    402: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type SeoYoutubeVideoError = SeoYoutubeVideoErrors[keyof SeoYoutubeVideoErrors];
+
+export type SeoYoutubeVideoResponses = {
+    /**
+     * The video's details
+     */
+    200: {
+        success?: true;
+        data?: {
+            video_id?: string;
+            title?: string;
+            description?: string;
+            tags?: Array<string>;
+            views?: number | null;
+            likes?: number | null;
+            comments?: number | null;
+            channel_name?: string;
+            /**
+             * The number; null on markets where YouTube shows only a rounded text.
+             */
+            channel_subscribers?: number | null;
+            /**
+             * The subscriber count as YouTube shows it, in the market's language.
+             */
+            channel_subscribers_text?: string | null;
+            category?: string | null;
+            duration_seconds?: number | null;
+            subtitles?: Array<{
+                language?: string;
+                is_auto_generated?: boolean;
+                is_translatable?: boolean;
+            }>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type SeoYoutubeVideoResponse = SeoYoutubeVideoResponses[keyof SeoYoutubeVideoResponses];
+
+export type SeoYoutubeSubtitlesData = {
+    body: {
+        /**
+         * The YouTube video id (the v= value of its link).
+         */
+        video_id: string;
+        /**
+         * Which subtitles to read, as a language code (see `subtitles` in POST /seo/youtube-video). Leave out for the video's own.
+         */
+        subtitles_language?: string;
+        /**
+         * Translate the transcript into this language code, for example el.
+         */
+        translate_to?: string;
+        /**
+         * Country or place name.
+         */
+        location?: string;
+        /**
+         * Language code.
+         */
+        language?: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/seo/youtube-subtitles';
+};
+
+export type SeoYoutubeSubtitlesErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Insufficient credits
+     */
+    402: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+    /**
+     * Internal server error
+     */
+    500: ErrorResponse;
+};
+
+export type SeoYoutubeSubtitlesError = SeoYoutubeSubtitlesErrors[keyof SeoYoutubeSubtitlesErrors];
+
+export type SeoYoutubeSubtitlesResponses = {
+    /**
+     * The transcript
+     */
+    200: {
+        success?: true;
+        data?: {
+            video_id?: string;
+            title?: string | null;
+            language?: string | null;
+            translated_to?: string | null;
+            line_count?: number;
+            text?: string;
+            lines?: Array<{
+                start?: number;
+                end?: number;
+                text?: string;
+            }>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type SeoYoutubeSubtitlesResponse = SeoYoutubeSubtitlesResponses[keyof SeoYoutubeSubtitlesResponses];
+
 export type SeoKeywordDifficultyData = {
     body: {
         /**

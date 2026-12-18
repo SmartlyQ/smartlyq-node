@@ -1830,6 +1830,27 @@ describe('seo', () => {
     expect(calls[0].path).toBe('/seo/serp');
   });
 
+  it('seo.youtubeSerp -> POST /seo/youtube-serp', async () => {
+    const { client, calls } = mockClient();
+    await client.seo.youtubeSerp({} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/seo/youtube-serp');
+  });
+
+  it('seo.youtubeVideo -> POST /seo/youtube-video', async () => {
+    const { client, calls } = mockClient();
+    await client.seo.youtubeVideo({} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/seo/youtube-video');
+  });
+
+  it('seo.youtubeSubtitles -> POST /seo/youtube-subtitles', async () => {
+    const { client, calls } = mockClient();
+    await client.seo.youtubeSubtitles({} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/seo/youtube-subtitles');
+  });
+
   it('seo.keywordDifficulty -> POST /seo/keyword-difficulty', async () => {
     const { client, calls } = mockClient();
     await client.seo.keywordDifficulty({} as never);
