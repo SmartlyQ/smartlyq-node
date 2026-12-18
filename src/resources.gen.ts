@@ -1801,6 +1801,11 @@ export class SocialResource {
     return this._client.request('POST', `/social/posts/${encodeURIComponent(postId)}/update-metadata`, { body, options });
   }
 
+  /** Get YouTube metadata `GET /social/posts/{post_id}/youtube-metadata` */
+  getPostYoutubeMetadata(postId: string, options?: RequestOptions): Promise<t.GetPostYoutubeMetadataResponses[keyof t.GetPostYoutubeMetadataResponses]> {
+    return this._client.request('GET', `/social/posts/${encodeURIComponent(postId)}/youtube-metadata`, { options });
+  }
+
   /** Sync external posts `POST /social/posts/sync-external` */
   syncExternalPosts(body: t.SyncExternalPostsData['body'], options?: RequestOptions): Promise<t.SyncExternalPostsResponses[keyof t.SyncExternalPostsResponses]> {
     return this._client.request('POST', '/social/posts/sync-external', { body, options });

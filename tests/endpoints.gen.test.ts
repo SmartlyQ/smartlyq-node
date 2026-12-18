@@ -2380,6 +2380,13 @@ describe('social', () => {
     expect(calls[0].path).toBe('/social/posts/test-id/update-metadata');
   });
 
+  it('social.getPostYoutubeMetadata -> GET /social/posts/{post_id}/youtube-metadata', async () => {
+    const { client, calls } = mockClient();
+    await client.social.getPostYoutubeMetadata('test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/social/posts/test-id/youtube-metadata');
+  });
+
   it('social.syncExternalPosts -> POST /social/posts/sync-external', async () => {
     const { client, calls } = mockClient();
     await client.social.syncExternalPosts({} as never);

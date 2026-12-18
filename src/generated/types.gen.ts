@@ -13642,6 +13642,78 @@ export type UpdatePostMetadataResponses = {
 
 export type UpdatePostMetadataResponse = UpdatePostMetadataResponses[keyof UpdatePostMetadataResponses];
 
+export type GetPostYoutubeMetadataData = {
+    body?: never;
+    path: {
+        /**
+         * Post id with a YouTube leg.
+         */
+        post_id: number;
+    };
+    query?: never;
+    url: '/social/posts/{post_id}/youtube-metadata';
+};
+
+export type GetPostYoutubeMetadataErrors = {
+    /**
+     * Missing or invalid API key
+     */
+    401: ErrorResponse;
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Conflict (e.g. duplicate idempotency or already-finished job)
+     */
+    409: ErrorResponse;
+    /**
+     * Invalid input, or the connected platform refused the request. `error.message` carries the platform's own reason, for example an expired token or a value it does not accept.
+     */
+    422: ErrorResponse;
+};
+
+export type GetPostYoutubeMetadataError = GetPostYoutubeMetadataErrors[keyof GetPostYoutubeMetadataErrors];
+
+export type GetPostYoutubeMetadataResponses = {
+    /**
+     * The video's current details
+     */
+    200: {
+        success?: true;
+        data?: {
+            post_id?: number;
+            video_id?: string;
+            url?: string;
+            title?: string;
+            description?: string;
+            tags?: Array<string>;
+            category_id?: string | null;
+            default_language?: string | null;
+            published_at?: string | null;
+            channel_id?: string | null;
+            channel_title?: string | null;
+            thumbnail_url?: string | null;
+            has_custom_thumbnail?: boolean | null;
+            duration_seconds?: number | null;
+            privacy_status?: string | null;
+            made_for_kids?: boolean | null;
+            limits?: {
+                title_max_chars?: number;
+                description_max_chars?: number;
+                tags_max?: number;
+            };
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetPostYoutubeMetadataResponse = GetPostYoutubeMetadataResponses[keyof GetPostYoutubeMetadataResponses];
+
 export type SyncExternalPostsData = {
     body: {
         account_id: number;
