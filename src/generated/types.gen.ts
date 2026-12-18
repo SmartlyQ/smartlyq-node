@@ -6,6 +6,30 @@ export type ClientOptions = {
 
 export type Webhooks = WebhookPostPublishedWebhookRequest | WebhookPostPartialWebhookRequest | WebhookPostFailedWebhookRequest | WebhookAccountConnectedWebhookRequest | WebhookAccountDisconnectedWebhookRequest | WebhookAccountTokenExpiredWebhookRequest | WebhookCommentReceivedWebhookRequest | WebhookMessageReceivedWebhookRequest | WebhookJobCompletedWebhookRequest | WebhookJobFailedWebhookRequest | WebhookBalanceLowWebhookRequest | WebhookBalanceDepletedWebhookRequest | WebhookKeyRevokedWebhookRequest | WebhookWalletRechargeSucceededWebhookRequest | WebhookWalletRechargeFailedWebhookRequest | WebhookAccountBillingChargedWebhookRequest | WebhookAccountBillingFailedWebhookRequest | WebhookContactCreatedWebhookRequest | WebhookContactUpdatedWebhookRequest | WebhookContactTagAddedWebhookRequest | WebhookContactTagRemovedWebhookRequest | WebhookDealCreatedWebhookRequest | WebhookDealStageChangedWebhookRequest | WebhookDealWonWebhookRequest | WebhookBookingCreatedWebhookRequest | WebhookBookingRequestedWebhookRequest | WebhookBookingConfirmedWebhookRequest | WebhookBookingRescheduledWebhookRequest | WebhookBookingCancelledWebhookRequest | WebhookBookingRejectedWebhookRequest | WebhookBookingNoShowWebhookRequest | WebhookBookingNoShowUpdatedWebhookRequest | WebhookBookingCompletedWebhookRequest | WebhookBookingPaidWebhookRequest | WebhookBookingStartedWebhookRequest | WebhookBookingEndedWebhookRequest | WebhookDealLostWebhookRequest | WebhookPostScheduledWebhookRequest | WebhookPostCancelledWebhookRequest | WebhookPostRecycledWebhookRequest | WebhookPostExternalCreatedWebhookRequest | WebhookPostExternalUpdatedWebhookRequest | WebhookMessageSentWebhookRequest | WebhookConversationStartedWebhookRequest | WebhookReactionReceivedWebhookRequest | WebhookReviewNewWebhookRequest | WebhookReviewUpdatedWebhookRequest | WebhookMessageDeliveredWebhookRequest | WebhookMessageReadWebhookRequest | WebhookMessageFailedWebhookRequest | WebhookOrderPaidWebhookRequest | WebhookOrderPaymentFailedWebhookRequest | WebhookSubscriptionCanceledWebhookRequest | WebhookInvoiceOverdueWebhookRequest;
 
+export type AdPlace = {
+    type: 'country' | 'region' | 'city' | 'zip';
+    /**
+     * A country's two-letter code (ES); Meta's number for a region or city; a postcode with its country (US:94304).
+     */
+    key: string;
+    /**
+     * In answers only; ignored when sent.
+     */
+    name?: string;
+    /**
+     * In answers only: where it is.
+     */
+    in?: string;
+    /**
+     * Cities only: also this far around the city, 17 to 80 km or 10 to 50 miles. Leave out for the city alone.
+     */
+    radius?: number;
+    /**
+     * Sent with `radius`.
+     */
+    distance_unit?: 'kilometer' | 'mile';
+};
+
 export type WhatsAppSandboxSession = {
     id?: number;
     phone?: string;
@@ -19288,9 +19312,17 @@ export type CreateAdSetData = {
          */
         targeting?: {
             /**
-             * Countries, by name or two-letter code. Replaces every place the ad set has now.
+             * Countries, by name or two-letter code. Replaces the countries only: regions, cities, postcodes and places left out stay.
              */
             locations?: Array<string>;
+            /**
+             * Regions, cities and postcodes, from `GET /ads/targeting-search?type=places`. Replaces the ones it has now. Countries go in `locations`. Empty list: none.
+             */
+            places?: Array<AdPlace>;
+            /**
+             * Places left out (countries too), for example a city inside a country it reaches. Replaces the ones it has now. Empty list: none.
+             */
+            excluded_places?: Array<AdPlace>;
             /**
              * 18 to 65.
              */
@@ -19634,6 +19666,14 @@ export type GetAdSetResponses = {
                 name?: string;
             }> | null;
             /**
+             * Meta: the regions, cities and postcodes it reaches, with names, as `targeting.places` takes them. Its countries are in `targeting.geo_locations.countries`. Null when Meta could not be read.
+             */
+            places?: Array<AdPlace> | null;
+            /**
+             * Meta: the places it leaves out, countries too. Null when Meta could not be read.
+             */
+            excluded_places?: Array<AdPlace> | null;
+            /**
              * Meta: true when it also shows in places those names do not cover (set up in Ads Manager); sending `placements` would replace them.
              */
             other_placements?: boolean | null;
@@ -19689,9 +19729,17 @@ export type UpdateAdSetData = {
          */
         targeting?: {
             /**
-             * Countries, by name or two-letter code. Replaces every place the ad set has now.
+             * Countries, by name or two-letter code. Replaces the countries only: regions, cities, postcodes and places left out stay.
              */
             locations?: Array<string>;
+            /**
+             * Regions, cities and postcodes, from `GET /ads/targeting-search?type=places`. Replaces the ones it has now. Countries go in `locations`. Empty list: none.
+             */
+            places?: Array<AdPlace>;
+            /**
+             * Places left out (countries too), for example a city inside a country it reaches. Replaces the ones it has now. Empty list: none.
+             */
+            excluded_places?: Array<AdPlace>;
             /**
              * 18 to 65.
              */
@@ -21650,13 +21698,17 @@ export type AdTargetingSearchData = {
     path?: never;
     query: {
         q: string;
+        /**
+         * What to search: interests, or places to reach or leave out.
+         */
+        type?: 'interests' | 'places';
     };
     url: '/ads/targeting-search';
 };
 
 export type AdTargetingSearchResponses = {
     /**
-     * Matching interests
+     * Matching interests or places
      */
     200: {
         success?: true;
@@ -21666,6 +21718,18 @@ export type AdTargetingSearchResponses = {
                 name?: string;
                 audience_size?: number;
                 path?: string;
+                /**
+                 * Places only, with `key` and `in`; interests have `id`, `audience_size` and `path`.
+                 */
+                type?: 'country' | 'region' | 'city' | 'zip';
+                /**
+                 * Places only: Meta's key, as `targeting.places` takes it.
+                 */
+                key?: string;
+                /**
+                 * Places only: where it is.
+                 */
+                in?: string;
             }>;
             throttled?: boolean;
         };

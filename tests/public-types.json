@@ -24,6 +24,7 @@
   "AdAudienceEstimateData",
   "AdAudienceEstimateResponse",
   "AdAudienceEstimateResponses",
+  "AdPlace",
   "AdTargetingSearchData",
   "AdTargetingSearchResponse",
   "AdTargetingSearchResponses",
