@@ -10,6 +10,10 @@ Most of this SDK is **generated** from the [SmartlyQ OpenAPI spec](https://docs.
 - `src/resources.gen.ts` - the resource surface, emitted by `scripts/generate-client.ts`. Never edit by hand.
 - `tests/endpoints.gen.test.ts` - endpoint tests, emitted by `scripts/generate-endpoint-tests.ts`. Never edit by hand.
 - The README's API Reference section is emitted by `scripts/generate-readme-reference.ts`.
+- `tests/public-types.json` - every generated type name the SDK has published (all are public
+  through `src/index.ts`). `npm run generate` only adds to it; `tests/public-types.test.ts`
+  fails if a listed name disappears, so a breaking change cannot ship as a silent patch.
+  Remove a name by hand only for a deliberate breaking release.
 
 Hand-written code lives in `src/core.ts`, `src/index.ts`, `scripts/`, and `tests/core.test.ts`. Fixes to generated output belong in the generator scripts, or in the OpenAPI spec itself.
 
