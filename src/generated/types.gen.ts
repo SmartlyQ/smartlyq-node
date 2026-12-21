@@ -21110,9 +21110,17 @@ export type CreateAdLeadFormData = {
          */
         name: string;
         /**
+         * The language of Meta's own words on the form, such as the contact questions. Your texts stay as you send them. Leave it out and Meta uses `EN_US`.
+         */
+        language?: 'AR_AR' | 'CS_CZ' | 'DA_DK' | 'DE_DE' | 'EL_GR' | 'EN_GB' | 'EN_US' | 'ES_ES' | 'ES_LA' | 'FI_FI' | 'FR_FR' | 'HE_IL' | 'HI_IN' | 'HU_HU' | 'ID_ID' | 'IT_IT' | 'JA_JP' | 'KO_KR' | 'NB_NO' | 'NL_NL' | 'PL_PL' | 'PT_BR' | 'PT_PT' | 'RO_RO' | 'RU_RU' | 'SV_SE' | 'TH_TH' | 'TR_TR' | 'VI_VN' | 'ZH_CN' | 'ZH_HK' | 'ZH_TW';
+        /**
          * Contact questions. Meta fills in what it knows about the person.
          */
         standard_fields?: Array<'FULL_NAME' | 'FIRST_NAME' | 'LAST_NAME' | 'EMAIL' | 'WORK_EMAIL' | 'PHONE_NUMBER' | 'WORK_PHONE_NUMBER' | 'STREET_ADDRESS' | 'CITY' | 'STATE' | 'ZIP' | 'COUNTRY' | 'JOB_TITLE' | 'COMPANY_NAME' | 'DATE_OF_BIRTH'>;
+        /**
+         * Meta texts a code to check the phone number. `optional`: people can send the form without the code. `required`: they cannot. Needs `PHONE_NUMBER` in `standard_fields`. Meta may not offer it on every ad account; the error then carries its reason and no form is created.
+         */
+        phone_verification?: 'off' | 'optional' | 'required';
         /**
          * Your own questions, in the order people see them.
          */
