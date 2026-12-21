@@ -21101,11 +21101,101 @@ export type ListAdLeadFormsResponse = ListAdLeadFormsResponses[keyof ListAdLeadF
 
 export type CreateAdLeadFormData = {
     body: {
+        /**
+         * The Facebook Page the form belongs to. The workspace's Meta connection must share it for lead forms.
+         */
         page_id: string;
+        /**
+         * What you call the form. People who fill it in do not see it.
+         */
         name: string;
-        standard_fields: Array<'FULL_NAME' | 'FIRST_NAME' | 'LAST_NAME' | 'EMAIL' | 'PHONE_NUMBER' | 'CITY' | 'STATE' | 'COUNTRY' | 'ZIP' | 'JOB_TITLE' | 'COMPANY_NAME'>;
+        /**
+         * Contact questions. Meta fills in what it knows about the person.
+         */
+        standard_fields?: Array<'FULL_NAME' | 'FIRST_NAME' | 'LAST_NAME' | 'EMAIL' | 'WORK_EMAIL' | 'PHONE_NUMBER' | 'WORK_PHONE_NUMBER' | 'STREET_ADDRESS' | 'CITY' | 'STATE' | 'ZIP' | 'COUNTRY' | 'JOB_TITLE' | 'COMPANY_NAME' | 'DATE_OF_BIRTH'>;
+        /**
+         * Your own questions, in the order people see them.
+         */
+        custom_questions?: Array<{
+            /**
+             * `appointment` shows Meta's date and time picker. It does not check a calendar.
+             */
+            type: 'short_answer' | 'multiple_choice' | 'appointment';
+            /**
+             * The question.
+             */
+            label: string;
+            /**
+             * The answers to choose from. `multiple_choice` only, and required there.
+             */
+            options?: Array<string>;
+            /**
+             * Text under the question. `appointment` only.
+             */
+            help_text?: string;
+        }>;
+        /**
+         * `more_volume` is quick to send. `higher_intent` adds a step where people review their answers before they send them.
+         */
+        form_type?: 'more_volume' | 'higher_intent';
+        /**
+         * What people read before the questions. Send `text` or `points`, not both. Leave it out for no greeting.
+         */
+        greeting?: {
+            /**
+             * The headline.
+             */
+            headline: string;
+            /**
+             * One paragraph.
+             */
+            text?: string;
+            /**
+             * A bullet list instead of a paragraph.
+             */
+            points?: Array<string>;
+        };
+        /**
+         * Meta requires one. A full web address, like https://example.com/privacy.
+         */
         privacy_policy_url: string;
+        /**
+         * The words of the privacy link.
+         */
         privacy_policy_text?: string;
+        /**
+         * What people see after they send the form. Leave it out for Meta's own page.
+         */
+        thank_you?: {
+            /**
+             * The headline.
+             */
+            headline: string;
+            /**
+             * The text under it.
+             */
+            message?: string;
+            /**
+             * What the button does.
+             */
+            button?: 'website' | 'call';
+            /**
+             * The words on the button.
+             */
+            button_text: string;
+            /**
+             * Where the button goes: a full web address. Required with `button: website`.
+             */
+            website_url?: string;
+            /**
+             * The number it calls, with its country code, like +442071234567. Required with `button: call`.
+             */
+            phone?: string;
+            /**
+             * The 2-letter country of that number, like GB. Required with `button: call`.
+             */
+            phone_country?: string;
+        };
     };
     path?: never;
     query?: never;
@@ -21117,6 +21207,10 @@ export type CreateAdLeadFormErrors = {
      * Validation error
      */
     422: ErrorResponse;
+    /**
+     * `CREATE_FAILED` with `retryable: false`: Meta did not answer, so the form may have been created. Look for it in `GET /ads/lead-forms` after the next sync before you try again.
+     */
+    503: unknown;
 };
 
 export type CreateAdLeadFormError = CreateAdLeadFormErrors[keyof CreateAdLeadFormErrors];
@@ -21129,6 +21223,18 @@ export type CreateAdLeadFormResponses = {
         success?: true;
         data?: {
             id?: string;
+        };
+        meta?: RequestMeta;
+    };
+    /**
+     * The form was created on Meta, but it is not in `GET /ads/lead-forms` yet. The next sync adds it. Do not create it again.
+     */
+    202: {
+        success?: true;
+        data?: {
+            id?: string;
+            local_save_failed?: boolean;
+            warning?: string;
         };
         meta?: RequestMeta;
     };
