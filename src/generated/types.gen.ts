@@ -671,7 +671,7 @@ export type SocialPost = {
      */
     approval_required?: boolean;
     /**
-     * Present with approval_required: says the post was sent for approval.
+     * Present with approval_required: says the post was sent for approval. Also present when the post publishes in the background: where to read the result.
      */
     message?: string;
     id?: number;
@@ -799,12 +799,12 @@ export type SocialPostCreateResult = {
      */
     approval_required?: boolean;
     /**
-     * Present with approval_required: says the post was sent for approval.
+     * Present with approval_required: says the post was sent for approval. Also present when the post publishes in the background: where to read the result.
      */
     message?: string;
     post_id?: number;
     /**
-     * published | partially_published | failed for publish-now; scheduled for a scheduled post.
+     * published | partially_published | failed for publish-now; processing (or scheduled) for an Instagram carousel or video, which publishes in the background; scheduled for a scheduled post.
      */
     status?: string;
     /**
