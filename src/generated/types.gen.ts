@@ -804,7 +804,7 @@ export type SocialPostCreateResult = {
     message?: string;
     post_id?: number;
     /**
-     * published | partially_published | failed for publish-now; processing (or scheduled) for an Instagram carousel or video, which publishes in the background; scheduled for a scheduled post.
+     * published | partially_published | failed for publish-now; processing (or scheduled) for a post with a video, an Instagram or Threads carousel, a file link without an extension, or more than 10 accounts, which publishes in the background; scheduled for a scheduled post.
      */
     status?: string;
     /**
