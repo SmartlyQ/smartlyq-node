@@ -20540,7 +20540,7 @@ export type GetAdResponses = {
                 [key: string]: unknown;
             } | null;
             /**
-             * Why `content` is empty or incomplete.
+             * Why `content` is empty or incomplete, for example when Meta showed only one text of each kind and the ad may have more.
              */
             content_note?: string | null;
             /**
