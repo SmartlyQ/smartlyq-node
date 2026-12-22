@@ -285,6 +285,20 @@ describe('ads', () => {
     expect(calls[0].path).toBe('/ads/pixels');
   });
 
+  it('ads.createPixel -> POST /ads/pixels', async () => {
+    const { client, calls } = mockClient();
+    await client.ads.createPixel({} as never);
+    expect(calls[0].method).toBe('POST');
+    expect(calls[0].path).toBe('/ads/pixels');
+  });
+
+  it('ads.getPixel -> GET /ads/pixels/{id}', async () => {
+    const { client, calls } = mockClient();
+    await client.ads.getPixel('test-id');
+    expect(calls[0].method).toBe('GET');
+    expect(calls[0].path).toBe('/ads/pixels/test-id');
+  });
+
   it('ads.listLeadForms -> GET /ads/lead-forms', async () => {
     const { client, calls } = mockClient();
     await client.ads.listLeadForms();

@@ -201,6 +201,16 @@ export class AdsResource {
     return this._client.request('GET', '/ads/pixels', { query, options });
   }
 
+  /** Create a Meta pixel `POST /ads/pixels` */
+  createPixel(body: t.CreateAdPixelData['body'], options?: RequestOptions): Promise<t.CreateAdPixelResponses[keyof t.CreateAdPixelResponses]> {
+    return this._client.request('POST', '/ads/pixels', { body, options });
+  }
+
+  /** Get one pixel with its events `GET /ads/pixels/{id}` */
+  getPixel(id: string, query?: t.GetAdPixelData['query'], options?: RequestOptions): Promise<t.GetAdPixelResponses[keyof t.GetAdPixelResponses]> {
+    return this._client.request('GET', `/ads/pixels/${encodeURIComponent(id)}`, { query, options });
+  }
+
   /** List lead forms `GET /ads/lead-forms` */
   listLeadForms(query?: t.ListAdLeadFormsData['query'], options?: RequestOptions): Promise<t.ListAdLeadFormsResponses[keyof t.ListAdLeadFormsResponses]> {
     return this._client.request('GET', '/ads/lead-forms', { query, options });

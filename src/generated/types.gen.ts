@@ -21063,6 +21063,194 @@ export type ListAdPixelsResponses = {
 
 export type ListAdPixelsResponse = ListAdPixelsResponses[keyof ListAdPixelsResponses];
 
+export type CreateAdPixelData = {
+    body: {
+        /**
+         * A Meta ad account the workspace tracks (with or without `act_`).
+         */
+        ad_account_id: string;
+        name: string;
+    };
+    path?: never;
+    query?: never;
+    url: '/ads/pixels';
+};
+
+export type CreateAdPixelErrors = {
+    /**
+     * Forbidden (scope or access)
+     */
+    403: ErrorResponse;
+    /**
+     * Conflict (e.g. duplicate idempotency or already-finished job)
+     */
+    409: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+    /**
+     * Rate limit exceeded
+     */
+    429: ErrorResponse;
+    /**
+     * Meta did not answer, so the pixel may have been made. Look for it in GET /ads/pixels after the next sync; create it again only if it is not there. `retryable` is false.
+     */
+    503: unknown;
+};
+
+export type CreateAdPixelError = CreateAdPixelErrors[keyof CreateAdPixelErrors];
+
+export type CreateAdPixelResponses = {
+    /**
+     * The pixel was made
+     */
+    201: {
+        success?: true;
+        data?: {
+            /**
+             * Meta's pixel id (platform_pixel_id in GET /ads/pixels).
+             */
+            id?: string;
+            /**
+             * Its id in GET /ads/pixels and GET /ads/pixels/{id}. 0 when our list could not save it yet; the next sync adds it.
+             */
+            local_id?: number;
+            name?: string;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type CreateAdPixelResponse = CreateAdPixelResponses[keyof CreateAdPixelResponses];
+
+export type GetAdPixelData = {
+    body?: never;
+    path: {
+        /**
+         * The pixel's `id` from `GET /ads/pixels` (not the platform's pixel id).
+         */
+        id: number;
+    };
+    query?: {
+        /**
+         * The period. Any other value is refused with `422`.
+         */
+        days?: 7 | 14 | 28;
+    };
+    url: '/ads/pixels/{id}';
+};
+
+export type GetAdPixelErrors = {
+    /**
+     * Resource not found
+     */
+    404: ErrorResponse;
+    /**
+     * Validation error
+     */
+    422: ErrorResponse;
+};
+
+export type GetAdPixelError = GetAdPixelErrors[keyof GetAdPixelErrors];
+
+export type GetAdPixelResponses = {
+    /**
+     * The pixel
+     */
+    200: {
+        success?: true;
+        data?: {
+            pixel?: {
+                id?: number;
+                platform_pixel_id?: string;
+                ad_account_id?: string;
+                name?: string;
+                status?: string;
+            };
+            meta_connected?: boolean;
+            /**
+             * What Meta counted for the pixel over the period, read from Meta and kept for 5 minutes. null when Meta Ads is not connected.
+             */
+            stats?: {
+                /**
+                 * false when Meta did not send the numbers just now. That is not the same as zero events: ask again in a minute.
+                 */
+                read?: boolean;
+                days?: number;
+                /**
+                 * When Meta last received an event for this pixel, in Meta's format. null when Meta did not say.
+                 */
+                last_fired?: string | null;
+                /**
+                 * Meta reports the pixel as unavailable.
+                 */
+                unavailable?: boolean;
+                /**
+                 * Events in the period. null when not read.
+                 */
+                total?: number | null;
+                browser?: number;
+                /**
+                 * Events sent from our server (Conversions API).
+                 */
+                server?: number;
+                /**
+                 * Server events as a percentage of all events. null when there were none.
+                 */
+                server_share?: number | null;
+                /**
+                 * One entry per day, oldest first, in the time zone Meta answers in.
+                 */
+                by_day?: Array<{
+                    date?: string;
+                    browser?: number;
+                    server?: number;
+                }>;
+                events?: Array<{
+                    name?: string;
+                    count?: number;
+                    /**
+                     * Start of the latest hour with this event.
+                     */
+                    last?: string;
+                    last_24h?: boolean;
+                }> | null;
+                /**
+                 * Website addresses the events came from, biggest first, at most 8. Meta counts by address, not by page.
+                 */
+                hosts?: Array<{
+                    host?: string;
+                    count?: number;
+                }> | null;
+                /**
+                 * How many more addresses sent events.
+                 */
+                hosts_more?: number;
+            } | null;
+            /**
+             * Funnels, websites and stores of this workspace that send events to this pixel.
+             */
+            pages?: Array<{
+                type?: 'funnel' | 'website' | 'store';
+                id?: number;
+                name?: string;
+                /**
+                 * The page's own domain, empty when it has none.
+                 */
+                domain?: string;
+                /**
+                 * A Conversions API token is saved, so our server also sends events.
+                 */
+                server_events?: boolean;
+            }>;
+        };
+        meta?: RequestMeta;
+    };
+};
+
+export type GetAdPixelResponse = GetAdPixelResponses[keyof GetAdPixelResponses];
+
 export type ListAdLeadFormsData = {
     body?: never;
     path?: never;
