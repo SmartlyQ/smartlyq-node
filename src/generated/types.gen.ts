@@ -2675,7 +2675,7 @@ export type SeoYoutubeSerpResponses = {
             language?: string;
             results_total?: number | null;
             /**
-             * type video, paid_video, channel or playlist, with position. Videos carry title, video_id, url, channel_name, channel_id, channel_url, description, views, published, timestamp, duration_seconds, is_live, is_shorts, badges; channels carry name, channel_id, url, video_count, is_verified, description; playlists carry title, playlist_id, url, channel_name, videos_count.
+             * type video, paid_video, channel or playlist, with position. Videos carry title, video_id, url, channel_name, channel_id, channel_url, description, views, published, timestamp, duration_seconds, is_live, is_shorts, badges; channels carry name, channel_id, url, video_count (null when not known), is_verified, description; playlists carry title, playlist_id, url, channel_name, videos_count.
              */
             items?: Array<{
                 [key: string]: unknown;
@@ -2698,7 +2698,7 @@ export type SeoYoutubeVideoData = {
          */
         location?: string;
         /**
-         * Language code.
+         * Ignored: details always come in English. Accepted so existing calls keep working.
          */
         language?: string;
     };
@@ -2756,11 +2756,11 @@ export type SeoYoutubeVideoResponses = {
             comments?: number | null;
             channel_name?: string;
             /**
-             * The number; null on markets where YouTube shows only a rounded text.
+             * The subscriber number; null when YouTube shows none.
              */
             channel_subscribers?: number | null;
             /**
-             * The subscriber count as YouTube shows it, in the market's language.
+             * The subscriber count as YouTube shows it, in English.
              */
             channel_subscribers_text?: string | null;
             category?: string | null;
