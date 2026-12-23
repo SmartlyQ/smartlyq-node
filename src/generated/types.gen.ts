@@ -21187,23 +21187,24 @@ export type GetAdPixelResponses = {
                  */
                 unavailable?: boolean;
                 /**
-                 * Events in the period. null when not read.
+                 * Events in the period: Meta's counts per event, the numbers Events Manager shows. null when not read.
                  */
                 total?: number | null;
                 browser?: number;
                 /**
-                 * Events sent from our server (Conversions API).
+                 * Events Meta received from a server (Conversions API): ours or another one, such as a website plugin.
                  */
                 server?: number;
                 /**
-                 * Server events as a percentage of all events. null when there were none.
+                 * Server events as a percentage of browser plus server events. Meta gives this split for only part of the events, so browser plus server can be lower than total. null when there were none.
                  */
                 server_share?: number | null;
                 /**
-                 * One entry per day, oldest first, in the time zone Meta answers in.
+                 * One entry per whole day up to yesterday, oldest first, in the time zone Meta answers in. total is all events that day; browser and server are Meta's split.
                  */
                 by_day?: Array<{
                     date?: string;
+                    total?: number;
                     browser?: number;
                     server?: number;
                 }>;
