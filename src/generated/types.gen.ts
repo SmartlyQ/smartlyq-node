@@ -776,11 +776,11 @@ export type SocialPost = {
      */
     results?: Array<PostResult>;
     /**
-     * Things that did not go as asked on a post that DID publish. Empty when there are none. first_comment: an Instagram first comment was refused; share_to_story: the Instagram share to story did not go out; privacy_changed: YouTube applied a different privacy than the one requested (for example a forced private). The post itself stays published; reason holds the platform's answer. Returned by GET /social/posts and GET /social/posts/{post_id}.
+     * Things that did not go as asked on a post that DID publish. Empty when there are none. first_comment: an Instagram first comment was refused; share_to_story: the Instagram share to story did not go out; privacy_changed: YouTube applied a different privacy than the one requested (for example a forced private); thumbnail_not_set: YouTube did not take the custom thumbnail, so the video is live with YouTube's own (reason says why in plain words). The post itself stays published; reason holds the platform's answer. Returned by GET /social/posts and GET /social/posts/{post_id}.
      */
     publish_notes?: Array<{
         platform?: string;
-        kind?: 'first_comment' | 'share_to_story' | 'privacy_changed';
+        kind?: 'first_comment' | 'share_to_story' | 'privacy_changed' | 'thumbnail_not_set';
         /**
          * The account's name, when known.
          */
