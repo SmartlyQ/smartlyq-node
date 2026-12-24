@@ -18943,6 +18943,10 @@ export type CreateAdCampaignData = {
              * Meta instant form for `objective: leads`. Use `platform_form_id` from `GET /ads/lead-forms`; our own `id` is accepted too.
              */
             lead_form_id?: string;
+            /**
+             * With `lead_form_id`. `volume`: as many leads as possible. `quality`: Meta looks for people more likely to become customers, which usually means fewer leads that cost more each.
+             */
+            lead_goal?: 'volume' | 'quality';
             placements?: Array<string>;
             /**
              * Set to messenger for Click-to-Messenger - the ad set targets Messenger chats instead of a link click. Use cta: MESSAGE_PAGE on the creative to match.
@@ -21361,6 +21365,29 @@ export type CreateAdLeadFormData = {
          */
         privacy_policy_text?: string;
         /**
+         * Your own consent text on the form's privacy step, with up to 5 checkboxes. A checkbox always starts unticked. In the CRM, each one the person ticks becomes a tag on the contact. Leave it out for none.
+         */
+        consent?: {
+            /**
+             * The title above the text.
+             */
+            title?: string;
+            /**
+             * What the person agrees to.
+             */
+            text: string;
+            checkboxes?: Array<{
+                /**
+                 * The words next to the checkbox.
+                 */
+                text: string;
+                /**
+                 * `true`: the form cannot be sent without it.
+                 */
+                required?: boolean;
+            }>;
+        };
+        /**
          * What people see after they send the form. Leave it out for Meta's own page.
          */
         thank_you?: {
@@ -21393,6 +21420,10 @@ export type CreateAdLeadFormData = {
              */
             phone_country?: string;
         };
+        /**
+         * Each lead becomes a contact in the CRM on its own, with the ad it came from. Needs an email or phone question (`EMAIL`, `WORK_EMAIL`, `PHONE_NUMBER` or `WORK_PHONE_NUMBER`): with `true` and neither, the answer is `422`; left out and neither, the form is made without the CRM. `false` leaves the leads at Meta.
+         */
+        send_to_crm?: boolean;
     };
     path?: never;
     query?: never;
@@ -21420,6 +21451,10 @@ export type CreateAdLeadFormResponses = {
         success?: true;
         data?: {
             id?: string;
+            /**
+             * Whether the form's leads go to the CRM. `on`: from the first lead. `off`: `send_to_crm` was `false`, or the form asks for no email or phone. `page_off`: lead sync is switched off for this Page. `failed`: the form was made, but switching it on did not work; turn it on in Sales > Lead Form Sync.
+             */
+            crm_sync?: 'on' | 'off' | 'page_off' | 'failed';
         };
         meta?: RequestMeta;
     };
@@ -21430,6 +21465,10 @@ export type CreateAdLeadFormResponses = {
         success?: true;
         data?: {
             id?: string;
+            /**
+             * Whether the form's leads go to the CRM. `on`: from the first lead. `off`: `send_to_crm` was `false`, or the form asks for no email or phone. `page_off`: lead sync is switched off for this Page. `failed`: the form was made, but switching it on did not work; turn it on in Sales > Lead Form Sync.
+             */
+            crm_sync?: 'on' | 'off' | 'page_off' | 'failed';
             local_save_failed?: boolean;
             warning?: string;
         };
@@ -21809,6 +21848,10 @@ export type GetAdResultsData = {
          * Only this ad set (our id).
          */
         ad_set_id?: number;
+        /**
+         * Also return the leads, qualified leads and sales counted here for each row, by the last or the first ad the person clicked. Left out: only what Meta counted.
+         */
+        counted?: 'last_click' | 'first_click';
     };
     url: '/ads/results';
 };
@@ -21872,6 +21915,40 @@ export type GetAdResultsResponses = {
                  */
                 roas?: number | null;
                 cost_per_purchase?: number | null;
+                /**
+                 * Only with `counted`. The leads and sales that arrived here and are tied to this row.
+                 */
+                counted?: {
+                    leads?: number;
+                    /**
+                     * Of these leads, those whose deal reached the stage picked in Ad Manager > Conversions > CRM events. Null until a stage is picked.
+                     */
+                    qualified_leads?: number | null;
+                    /**
+                     * Paid orders and won deals.
+                     */
+                    sales?: number;
+                    /**
+                     * In the ad account currency. Sales in another currency count in `sales` and are left out here.
+                     */
+                    revenue?: number;
+                    /**
+                     * spend / leads; null without either.
+                     */
+                    cost_per_lead?: number | null;
+                    /**
+                     * spend / qualified_leads; null without either.
+                     */
+                    cost_per_qualified_lead?: number | null;
+                    /**
+                     * spend / sales; null without either.
+                     */
+                    cost_per_sale?: number | null;
+                    /**
+                     * revenue / spend; null without spend, or when part of the sales came in another currency.
+                     */
+                    roas?: number | null;
+                };
             }>;
             summary?: {
                 ad_account_id?: string;
@@ -21904,6 +21981,34 @@ export type GetAdResultsResponses = {
                      * purchase_value / spend; null without spend.
                      */
                     roas?: number | null;
+                };
+                /**
+                 * Only with `counted`.
+                 */
+                counted?: {
+                    by?: 'last_click' | 'first_click';
+                    currency?: string | null;
+                    /**
+                     * The day of the first lead recorded with its source. Leads before it are not counted.
+                     */
+                    since?: string | null;
+                    /**
+                     * The CRM stage that makes a lead a qualified one. Null until one is picked.
+                     */
+                    qualified_stage?: string | null;
+                    /**
+                     * The time zone the days are counted in: the ad account's own, so they are the same days as Meta's.
+                     */
+                    time_zone?: string | null;
+                    /**
+                     * From Facebook or Instagram, but not tied to one ad: the link had no tracking tags, or the ad is not in this workspace.
+                     */
+                    not_tied_to_an_ad?: {
+                        leads?: number;
+                        qualified_leads?: number | null;
+                        sales?: number;
+                        revenue?: number;
+                    };
                 };
             };
         };
