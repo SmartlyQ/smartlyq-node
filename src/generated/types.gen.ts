@@ -2784,7 +2784,7 @@ export type SeoYoutubeSubtitlesData = {
          */
         video_id: string;
         /**
-         * Which subtitles to read, as a language code (see `subtitles` in POST /seo/youtube-video). Leave out for the video's own.
+         * Which subtitles to read, as a language code (see `subtitles` in POST /seo/youtube-video). Leave out for the video's own. When these do not exist the answer is `404`, never another language.
          */
         subtitles_language?: string;
         /**
@@ -2796,7 +2796,7 @@ export type SeoYoutubeSubtitlesData = {
          */
         location?: string;
         /**
-         * Language code.
+         * The language spoken in the video, as a language code, when you know it. Leave it out and it is found for you; when there is no transcript in the language you send, the video's own is read.
          */
         language?: string;
     };
