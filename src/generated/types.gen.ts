@@ -431,6 +431,7 @@ export type SocialPostCreateRequest = {
      * Per-platform composer options - the same payload the web composer stores; publish handlers read it as-is (unknown keys are ignored, max 20KB). Keyed by platform, e.g. {"tiktok": {"visibility": "private"}, "instagram": {"content": "IG-specific caption"}, "_thumbnail": {"timestamp_ms": 3000}}. Common keys: per-platform `content` override; tiktok `visibility` (REQUIRED for every TikTok post: public | friends | private - a TikTok post without it is refused with VALIDATION_ERROR; `branded_content` cannot be combined with private), `type` (video | photo), allow_comments/allow_duet/allow_stitch, disclose_content + your_brand/branded_content; `_thumbnail` custom video cover. See the Platform options guide for every key each platform accepts (privacy, flair, first comments, formatting, AI-disclosure flags, thumbnails and more).
      */
     platform_options?: {
+        instagram?: InstagramPlatformOptions;
         tiktok?: TikTokPlatformOptions;
         community?: CommunityPlatformOptions;
         [key: string]: unknown;
@@ -502,6 +503,7 @@ export type SocialPostScheduleRequest = {
      * Per-platform composer options - the same payload the web composer stores; publish handlers read it as-is (unknown keys are ignored, max 20KB). Keyed by platform, e.g. {"tiktok": {"visibility": "private"}, "instagram": {"content": "IG-specific caption"}, "_thumbnail": {"timestamp_ms": 3000}}. Common keys: per-platform `content` override; tiktok `visibility` (REQUIRED for every TikTok post: public | friends | private - a TikTok post without it is refused with VALIDATION_ERROR; `branded_content` cannot be combined with private), `type` (video | photo), allow_comments/allow_duet/allow_stitch, disclose_content + your_brand/branded_content; `_thumbnail` custom video cover. Per-platform STAGGER: give any platform its own `scheduled_time` here (interpreted in the request `timezone`) and it publishes at that moment - platforms without one use the request-level scheduled_time. One call, one post per distinct time (response carries `staggered[]` with the created legs). Not combinable with queue_id or recycle.
      */
     platform_options?: {
+        instagram?: InstagramPlatformOptions;
         tiktok?: TikTokPlatformOptions;
         community?: CommunityPlatformOptions;
         [key: string]: unknown;
@@ -536,6 +538,41 @@ export type CommunityPlatformOptions = {
      * Media for the community only, instead of the post's `media_urls`.
      */
     media_urls?: Array<string>;
+};
+
+/**
+ * Instagram options. All optional. A first comment or a share to story that Instagram refuses never fails the post; it is reported in `publish_notes`.
+ */
+export type InstagramPlatformOptions = {
+    /**
+     * post (default; several files make a carousel), reel (one video) or story (one image or video, no caption). `feed`, `video`, `photo` and `image` are read as post, `reels` as reel, `stories` as story; anything else is refused with POST_TYPE_UNSUPPORTED.
+     */
+    type?: 'post' | 'reel' | 'story';
+    /**
+     * Caption for Instagram only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for Instagram only, instead of the post's `media_urls`.
+     */
+    media_urls?: Array<string>;
+    /**
+     * Comments posted right after publishing, in order, text only (hashtags, a link, a question). Up to 5. Not on stories.
+     */
+    first_comments?: Array<string>;
+    /**
+     * Also publish the media as a story (the first file of a carousel). Not possible with a trial reel.
+     */
+    share_to_story?: boolean;
+    /**
+     * Reels and videos: whether the reel also appears in the main feed. Instagram's default applies when omitted. Not used for a trial reel.
+     */
+    share_to_feed?: boolean;
+    /**
+     * Publishes the reel as a trial reel: shown to people who do not follow the account first. Needs `type: reel`. MANUAL: someone shares it to followers in the Instagram app. SS_PERFORMANCE: Instagram shares it to followers when it performs well. Omit it for a normal reel. This is Meta's `trial_params.graduation_strategy`; `trial_params` itself is refused. A trial with another post type or with `share_to_story` is refused with VALIDATION_ERROR. Instagram decides which accounts may publish trials; for the others the post fails with Instagram's reason and is not published as a normal reel.
+     */
+    trial_graduation_strategy?: 'MANUAL' | 'SS_PERFORMANCE';
+    [key: string]: unknown;
 };
 
 /**
@@ -597,6 +634,7 @@ export type SocialPostUpdateRequest = {
      * Per-platform options, MERGED over the post's stored options (send null for a key to clear it). Same keys as on create. A post that will be scheduled after the edit is checked against each platform's rules - e.g. a TikTok post without platform_options.tiktok.visibility is refused with VALIDATION_ERROR.
      */
     platform_options?: {
+        instagram?: InstagramPlatformOptions;
         tiktok?: TikTokPlatformOptions;
         community?: CommunityPlatformOptions;
         [key: string]: unknown;
@@ -10987,6 +11025,7 @@ export type BulkSchedulePostsData = {
              * Per-platform composer options - the same payload the web composer stores; publish handlers read it as-is (unknown keys are ignored, max 20KB). Keyed by platform, e.g. {"tiktok": {"visibility": "private"}, "instagram": {"content": "IG-specific caption"}, "_thumbnail": {"timestamp_ms": 3000}}. Common keys: per-platform `content` override; tiktok `visibility` (REQUIRED for every TikTok post: public | friends | private - a TikTok post without it is refused with VALIDATION_ERROR; `branded_content` cannot be combined with private), `type` (video | photo), allow_comments/allow_duet/allow_stitch, disclose_content + your_brand/branded_content; `_thumbnail` custom video cover.
              */
             platform_options?: {
+                instagram?: InstagramPlatformOptions;
                 tiktok?: TikTokPlatformOptions;
                 community?: CommunityPlatformOptions;
                 [key: string]: unknown;
@@ -11084,6 +11123,7 @@ export type ValidateBulkBatchData = {
              * Per-platform composer options - the same payload the web composer stores; publish handlers read it as-is (unknown keys are ignored, max 20KB). Keyed by platform, e.g. {"tiktok": {"visibility": "private"}, "instagram": {"content": "IG-specific caption"}, "_thumbnail": {"timestamp_ms": 3000}}. Common keys: per-platform `content` override; tiktok `visibility` (REQUIRED for every TikTok post: public | friends | private - a TikTok post without it is refused with VALIDATION_ERROR; `branded_content` cannot be combined with private), `type` (video | photo), allow_comments/allow_duet/allow_stitch, disclose_content + your_brand/branded_content; `_thumbnail` custom video cover.
              */
             platform_options?: {
+                instagram?: InstagramPlatformOptions;
                 tiktok?: TikTokPlatformOptions;
                 community?: CommunityPlatformOptions;
                 [key: string]: unknown;
