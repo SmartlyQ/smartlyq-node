@@ -431,6 +431,17 @@ export type SocialPostCreateRequest = {
      * Per-platform composer options - the same payload the web composer stores; publish handlers read it as-is (unknown keys are ignored, max 20KB). Keyed by platform, e.g. {"tiktok": {"visibility": "private"}, "instagram": {"content": "IG-specific caption"}, "_thumbnail": {"timestamp_ms": 3000}}. Common keys: per-platform `content` override; tiktok `visibility` (REQUIRED for every TikTok post: public | friends | private - a TikTok post without it is refused with VALIDATION_ERROR; `branded_content` cannot be combined with private), `type` (video | photo), allow_comments/allow_duet/allow_stitch, disclose_content + your_brand/branded_content; `_thumbnail` custom video cover. See the Platform options guide for every key each platform accepts (privacy, flair, first comments, formatting, AI-disclosure flags, thumbnails and more).
      */
     platform_options?: {
+        facebook?: FacebookPlatformOptions;
+        youtube?: YouTubePlatformOptions;
+        linkedin?: LinkedInPlatformOptions;
+        twitter?: XPlatformOptions;
+        threads?: ThreadsPlatformOptions;
+        gmb?: GoogleBusinessPlatformOptions;
+        telegram?: TelegramPlatformOptions;
+        tumblr?: TumblrPlatformOptions;
+        bluesky?: BlueskyPlatformOptions;
+        discord?: DiscordPlatformOptions;
+        _thumbnail?: VideoCoverOptions;
         instagram?: InstagramPlatformOptions;
         tiktok?: TikTokPlatformOptions;
         community?: CommunityPlatformOptions;
@@ -503,6 +514,17 @@ export type SocialPostScheduleRequest = {
      * Per-platform composer options - the same payload the web composer stores; publish handlers read it as-is (unknown keys are ignored, max 20KB). Keyed by platform, e.g. {"tiktok": {"visibility": "private"}, "instagram": {"content": "IG-specific caption"}, "_thumbnail": {"timestamp_ms": 3000}}. Common keys: per-platform `content` override; tiktok `visibility` (REQUIRED for every TikTok post: public | friends | private - a TikTok post without it is refused with VALIDATION_ERROR; `branded_content` cannot be combined with private), `type` (video | photo), allow_comments/allow_duet/allow_stitch, disclose_content + your_brand/branded_content; `_thumbnail` custom video cover. Per-platform STAGGER: give any platform its own `scheduled_time` here (interpreted in the request `timezone`) and it publishes at that moment - platforms without one use the request-level scheduled_time. One call, one post per distinct time (response carries `staggered[]` with the created legs). Not combinable with queue_id or recycle.
      */
     platform_options?: {
+        facebook?: FacebookPlatformOptions;
+        youtube?: YouTubePlatformOptions;
+        linkedin?: LinkedInPlatformOptions;
+        twitter?: XPlatformOptions;
+        threads?: ThreadsPlatformOptions;
+        gmb?: GoogleBusinessPlatformOptions;
+        telegram?: TelegramPlatformOptions;
+        tumblr?: TumblrPlatformOptions;
+        bluesky?: BlueskyPlatformOptions;
+        discord?: DiscordPlatformOptions;
+        _thumbnail?: VideoCoverOptions;
         instagram?: InstagramPlatformOptions;
         tiktok?: TikTokPlatformOptions;
         community?: CommunityPlatformOptions;
@@ -538,6 +560,316 @@ export type CommunityPlatformOptions = {
      * Media for the community only, instead of the post's `media_urls`.
      */
     media_urls?: Array<string>;
+};
+
+/**
+ * Facebook options. All optional.
+ */
+export type FacebookPlatformOptions = {
+    /**
+     * post (default: the Page's timeline, text, images or video), reel (one video) or story (one image or video, no text). `feed` is read as post, `reels` as reel, `stories` as story; anything else is refused with POST_TYPE_UNSUPPORTED.
+     */
+    type?: 'post' | 'reel' | 'story';
+    /**
+     * Destination link. A text post shows it as a preview card; with media it is added to the end of the text.
+     */
+    link?: string;
+    /**
+     * Comments posted right after publishing, in order. Up to 5. Each is a text, or an object with `text` and `media` (one image link).
+     */
+    first_comments?: Array<string | {
+        text?: string;
+        /**
+         * Public link of one image.
+         */
+        media?: string;
+    }>;
+    /**
+     * Text for Facebook only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for Facebook only, instead of the post's `media_urls`.
+     */
+    media_urls?: Array<string>;
+    [key: string]: unknown;
+};
+
+/**
+ * YouTube options. The post's text is the video's description. A custom thumbnail goes under `_thumbnail`.
+ */
+export type YouTubePlatformOptions = {
+    /**
+     * Video title, up to 100 characters. Send it: without one the video gets a general title.
+     */
+    title?: string;
+    /**
+     * Who can watch. Default public.
+     */
+    privacy?: 'public' | 'unlisted' | 'private';
+    /**
+     * The video's tags.
+     */
+    tags?: Array<string>;
+    /**
+     * Numeric YouTube category, e.g. 22 (People & Blogs). YouTube applies its own default when omitted.
+     */
+    category_id?: number | string;
+    /**
+     * The video is made for children. Default false.
+     */
+    made_for_kids?: boolean;
+    /**
+     * The video has realistic AI-made or altered content (YouTube's disclosure). Sent only when set.
+     */
+    contains_synthetic_media?: boolean;
+    /**
+     * Text for YouTube only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for YouTube only, instead of the post's `media_urls`.
+     */
+    media_urls?: Array<string>;
+    [key: string]: unknown;
+};
+
+/**
+ * LinkedIn options.
+ */
+export type LinkedInPlatformOptions = {
+    /**
+     * Title above a document (PDF) post, where it is required, or on a video. Up to 300 characters.
+     */
+    title?: string;
+    /**
+     * Comments posted right after publishing, in order, text only. Up to 5.
+     */
+    first_comments?: Array<string>;
+    /**
+     * Text for LinkedIn only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for LinkedIn only, instead of the post's `media_urls`.
+     */
+    media_urls?: Array<string>;
+    [key: string]: unknown;
+};
+
+/**
+ * X options. All optional.
+ */
+export type XPlatformOptions = {
+    /**
+     * Replies posted right after publishing, as a thread: each answers the one before. Up to 5. Each is a text, or an object with `text` and `media_urls` (up to 4 images, or one video).
+     */
+    first_comments?: Array<string | {
+        text?: string;
+        media_urls?: Array<string>;
+    }>;
+    /**
+     * Text for X only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for X only, instead of the post's `media_urls`.
+     */
+    media_urls?: Array<string>;
+    [key: string]: unknown;
+};
+
+/**
+ * Threads options. All optional.
+ */
+export type ThreadsPlatformOptions = {
+    /**
+     * Who can reply. Default everyone; parent_post_author_only means only you.
+     */
+    reply_control?: 'everyone' | 'accounts_you_follow' | 'mentioned_only' | 'followers_only' | 'parent_post_author_only';
+    /**
+     * Replies posted right after publishing, in order, text only. Up to 5.
+     */
+    first_comments?: Array<string>;
+    /**
+     * Text for Threads only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for Threads only, instead of the post's `media_urls`.
+     */
+    media_urls?: Array<string>;
+    [key: string]: unknown;
+};
+
+/**
+ * Google Business options. An event or offer needs its title, start date and end date. An offer takes no call-to-action button; its `offer_redeem_url` is the action.
+ */
+export type GoogleBusinessPlatformOptions = {
+    /**
+     * Kind of post. Default STANDARD.
+     */
+    post_type?: 'STANDARD' | 'EVENT' | 'OFFER';
+    /**
+     * Button on a STANDARD or EVENT post. CALL uses the phone number on the profile; every other one needs `cta_url`.
+     */
+    cta_type?: 'LEARN_MORE' | 'BOOK' | 'ORDER' | 'SHOP' | 'SIGN_UP' | 'CALL';
+    /**
+     * The button's link, starting with https://.
+     */
+    cta_url?: string;
+    /**
+     * EVENT: title.
+     */
+    event_title?: string;
+    /**
+     * EVENT: first day, YYYY-MM-DD.
+     */
+    event_start_date?: string;
+    /**
+     * EVENT: last day, YYYY-MM-DD.
+     */
+    event_end_date?: string;
+    /**
+     * EVENT: start time, HH:MM. Default 00:00.
+     */
+    event_start_time?: string;
+    /**
+     * EVENT: end time, HH:MM. Default 23:59.
+     */
+    event_end_time?: string;
+    /**
+     * OFFER: title.
+     */
+    offer_title?: string;
+    /**
+     * OFFER: valid from, YYYY-MM-DD.
+     */
+    offer_start_date?: string;
+    /**
+     * OFFER: valid until, YYYY-MM-DD.
+     */
+    offer_end_date?: string;
+    /**
+     * OFFER: coupon code.
+     */
+    offer_coupon?: string;
+    /**
+     * OFFER: link to redeem it, starting with https://.
+     */
+    offer_redeem_url?: string;
+    /**
+     * OFFER: terms and conditions.
+     */
+    offer_terms?: string;
+    /**
+     * Language of the post, e.g. en.
+     */
+    language_code?: string;
+    /**
+     * Text for Google Business only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for Google Business only, instead of the post's `media_urls`.
+     */
+    media_urls?: Array<string>;
+    [key: string]: unknown;
+};
+
+/**
+ * Telegram options. All optional.
+ */
+export type TelegramPlatformOptions = {
+    /**
+     * How the text is formatted. Plain text when omitted. Not used for several files in one post.
+     */
+    parse_mode?: 'HTML' | 'Markdown' | 'MarkdownV2';
+    /**
+     * Deliver without a sound.
+     */
+    silent?: boolean;
+    /**
+     * No link preview (text posts).
+     */
+    disable_link_preview?: boolean;
+    /**
+     * Block forwarding and saving.
+     */
+    protect_content?: boolean;
+    /**
+     * Text for Telegram only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for Telegram only, instead of the post's `media_urls`.
+     */
+    media_urls?: Array<string>;
+    [key: string]: unknown;
+};
+
+/**
+ * Tumblr options. All optional.
+ */
+export type TumblrPlatformOptions = {
+    /**
+     * The post's tags.
+     */
+    tags?: Array<string>;
+    /**
+     * Text for Tumblr only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for Tumblr only, instead of the post's `media_urls`.
+     */
+    media_urls?: Array<string>;
+    [key: string]: unknown;
+};
+
+/**
+ * Bluesky options. All optional. Links and mentions are handled for you.
+ */
+export type BlueskyPlatformOptions = {
+    /**
+     * Text for Bluesky only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for Bluesky only, instead of the post's `media_urls`.
+     */
+    media_urls?: Array<string>;
+    [key: string]: unknown;
+};
+
+/**
+ * Discord options. All optional.
+ */
+export type DiscordPlatformOptions = {
+    /**
+     * Text for Discord only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for Discord only, instead of the post's `media_urls`.
+     */
+    media_urls?: Array<string>;
+    [key: string]: unknown;
+};
+
+/**
+ * Custom cover for a video, used by every network of the post that takes one: YouTube (JPEG or PNG; the channel must be phone-verified), Instagram Reels (JPEG only), Facebook and LinkedIn take `url`. TikTok takes only `timestamp_ms`.
+ */
+export type VideoCoverOptions = {
+    /**
+     * Public link of the image.
+     */
+    url?: string;
+    /**
+     * Use this moment of the video as the cover, in milliseconds (TikTok, and Instagram Reels without a `url`).
+     */
+    timestamp_ms?: number;
+    [key: string]: unknown;
 };
 
 /**
@@ -634,6 +966,17 @@ export type SocialPostUpdateRequest = {
      * Per-platform options, MERGED over the post's stored options (send null for a key to clear it). Same keys as on create. A post that will be scheduled after the edit is checked against each platform's rules - e.g. a TikTok post without platform_options.tiktok.visibility is refused with VALIDATION_ERROR.
      */
     platform_options?: {
+        facebook?: FacebookPlatformOptions;
+        youtube?: YouTubePlatformOptions;
+        linkedin?: LinkedInPlatformOptions;
+        twitter?: XPlatformOptions;
+        threads?: ThreadsPlatformOptions;
+        gmb?: GoogleBusinessPlatformOptions;
+        telegram?: TelegramPlatformOptions;
+        tumblr?: TumblrPlatformOptions;
+        bluesky?: BlueskyPlatformOptions;
+        discord?: DiscordPlatformOptions;
+        _thumbnail?: VideoCoverOptions;
         instagram?: InstagramPlatformOptions;
         tiktok?: TikTokPlatformOptions;
         community?: CommunityPlatformOptions;
@@ -11025,6 +11368,17 @@ export type BulkSchedulePostsData = {
              * Per-platform composer options - the same payload the web composer stores; publish handlers read it as-is (unknown keys are ignored, max 20KB). Keyed by platform, e.g. {"tiktok": {"visibility": "private"}, "instagram": {"content": "IG-specific caption"}, "_thumbnail": {"timestamp_ms": 3000}}. Common keys: per-platform `content` override; tiktok `visibility` (REQUIRED for every TikTok post: public | friends | private - a TikTok post without it is refused with VALIDATION_ERROR; `branded_content` cannot be combined with private), `type` (video | photo), allow_comments/allow_duet/allow_stitch, disclose_content + your_brand/branded_content; `_thumbnail` custom video cover.
              */
             platform_options?: {
+                facebook?: FacebookPlatformOptions;
+                youtube?: YouTubePlatformOptions;
+                linkedin?: LinkedInPlatformOptions;
+                twitter?: XPlatformOptions;
+                threads?: ThreadsPlatformOptions;
+                gmb?: GoogleBusinessPlatformOptions;
+                telegram?: TelegramPlatformOptions;
+                tumblr?: TumblrPlatformOptions;
+                bluesky?: BlueskyPlatformOptions;
+                discord?: DiscordPlatformOptions;
+                _thumbnail?: VideoCoverOptions;
                 instagram?: InstagramPlatformOptions;
                 tiktok?: TikTokPlatformOptions;
                 community?: CommunityPlatformOptions;
@@ -11123,6 +11477,17 @@ export type ValidateBulkBatchData = {
              * Per-platform composer options - the same payload the web composer stores; publish handlers read it as-is (unknown keys are ignored, max 20KB). Keyed by platform, e.g. {"tiktok": {"visibility": "private"}, "instagram": {"content": "IG-specific caption"}, "_thumbnail": {"timestamp_ms": 3000}}. Common keys: per-platform `content` override; tiktok `visibility` (REQUIRED for every TikTok post: public | friends | private - a TikTok post without it is refused with VALIDATION_ERROR; `branded_content` cannot be combined with private), `type` (video | photo), allow_comments/allow_duet/allow_stitch, disclose_content + your_brand/branded_content; `_thumbnail` custom video cover.
              */
             platform_options?: {
+                facebook?: FacebookPlatformOptions;
+                youtube?: YouTubePlatformOptions;
+                linkedin?: LinkedInPlatformOptions;
+                twitter?: XPlatformOptions;
+                threads?: ThreadsPlatformOptions;
+                gmb?: GoogleBusinessPlatformOptions;
+                telegram?: TelegramPlatformOptions;
+                tumblr?: TumblrPlatformOptions;
+                bluesky?: BlueskyPlatformOptions;
+                discord?: DiscordPlatformOptions;
+                _thumbnail?: VideoCoverOptions;
                 instagram?: InstagramPlatformOptions;
                 tiktok?: TikTokPlatformOptions;
                 community?: CommunityPlatformOptions;
