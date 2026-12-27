@@ -404,9 +404,9 @@ export type SocialPostCreateRequest = {
      */
     content: string;
     /**
-     * Target platforms. Use `twitter` for X and `gmb` for Google Business. `telegram` posts via the workspace's connected bot (created with @BotFather); `discord` posts via the connected server webhook. Both are connected in the dashboard's Social Accounts page.
+     * Target platforms. Use `twitter` for X and `gmb` for Google Business. `telegram` posts via the workspace's connected bot (created with @BotFather); `discord` posts via the connected server webhook. Both are connected in the dashboard's Social Accounts page. A Pinterest post needs `platform_options.pinterest.board_id`. Any other name is refused with VALIDATION_ERROR and nothing is posted.
      */
-    platforms: Array<'facebook' | 'instagram' | 'twitter' | 'linkedin' | 'youtube' | 'tiktok' | 'gmb' | 'threads' | 'bluesky' | 'tumblr' | 'telegram' | 'discord' | 'community'>;
+    platforms: Array<'facebook' | 'instagram' | 'twitter' | 'linkedin' | 'youtube' | 'tiktok' | 'gmb' | 'threads' | 'bluesky' | 'tumblr' | 'telegram' | 'discord' | 'pinterest' | 'community'>;
     /**
      * IDs of connected social accounts to post to. Optional when account_group_ids is sent; at least one of the two is required.
      */
@@ -442,6 +442,7 @@ export type SocialPostCreateRequest = {
         bluesky?: BlueskyPlatformOptions;
         discord?: DiscordPlatformOptions;
         _thumbnail?: VideoCoverOptions;
+        pinterest?: PinterestPlatformOptions;
         instagram?: InstagramPlatformOptions;
         tiktok?: TikTokPlatformOptions;
         community?: CommunityPlatformOptions;
@@ -458,9 +459,9 @@ export type SocialPostScheduleRequest = {
      */
     content: string;
     /**
-     * Target platforms. Use `twitter` for X and `gmb` for Google Business. `telegram` posts via the workspace's connected bot (created with @BotFather); `discord` posts via the connected server webhook. Both are connected in the dashboard's Social Accounts page.
+     * Target platforms. Use `twitter` for X and `gmb` for Google Business. `telegram` posts via the workspace's connected bot (created with @BotFather); `discord` posts via the connected server webhook. Both are connected in the dashboard's Social Accounts page. A Pinterest post needs `platform_options.pinterest.board_id`. Any other name is refused with VALIDATION_ERROR and nothing is posted.
      */
-    platforms: Array<'facebook' | 'instagram' | 'twitter' | 'linkedin' | 'youtube' | 'tiktok' | 'gmb' | 'threads' | 'bluesky' | 'tumblr' | 'telegram' | 'discord' | 'community'>;
+    platforms: Array<'facebook' | 'instagram' | 'twitter' | 'linkedin' | 'youtube' | 'tiktok' | 'gmb' | 'threads' | 'bluesky' | 'tumblr' | 'telegram' | 'discord' | 'pinterest' | 'community'>;
     /**
      * IDs of connected social accounts to post to. Optional when account_group_ids is sent; at least one of the two is required.
      */
@@ -525,6 +526,7 @@ export type SocialPostScheduleRequest = {
         bluesky?: BlueskyPlatformOptions;
         discord?: DiscordPlatformOptions;
         _thumbnail?: VideoCoverOptions;
+        pinterest?: PinterestPlatformOptions;
         instagram?: InstagramPlatformOptions;
         tiktok?: TikTokPlatformOptions;
         community?: CommunityPlatformOptions;
@@ -858,7 +860,7 @@ export type DiscordPlatformOptions = {
 };
 
 /**
- * Custom cover for a video, used by every network of the post that takes one: YouTube (JPEG or PNG; the channel must be phone-verified), Instagram Reels (JPEG only), Facebook and LinkedIn take `url`. TikTok takes only `timestamp_ms`.
+ * Custom cover for a video, used by every network of the post that takes one: YouTube (JPEG or PNG; the channel must be phone-verified), Instagram Reels (JPEG only), Facebook, LinkedIn and Pinterest take `url`. TikTok takes only `timestamp_ms`.
  */
 export type VideoCoverOptions = {
     /**
@@ -869,6 +871,37 @@ export type VideoCoverOptions = {
      * Use this moment of the video as the cover, in milliseconds (TikTok, and Instagram Reels without a `url`).
      */
     timestamp_ms?: number;
+    [key: string]: unknown;
+};
+
+/**
+ * Pinterest options. `board_id` is required, and every pin needs an image or a video. The post's text is the pin's description, up to 500 characters.
+ */
+export type PinterestPlatformOptions = {
+    /**
+     * Required. The board to pin to: GET /social/accounts/{account_id}/pinterest/boards lists them. A board belongs to one account, so post to each Pinterest account on its own.
+     */
+    board_id: string;
+    /**
+     * Title of the pin, up to 100 characters.
+     */
+    title?: string;
+    /**
+     * Where the pin leads when someone clicks it.
+     */
+    link?: string;
+    /**
+     * Description of the picture for people who cannot see it, up to 500 characters.
+     */
+    alt_text?: string;
+    /**
+     * Text for Pinterest only, instead of the post's `content`.
+     */
+    content?: string;
+    /**
+     * Media for Pinterest only, instead of the post's `media_urls`. One image or one video is used; after a video, an image is its cover.
+     */
+    media_urls?: Array<string>;
     [key: string]: unknown;
 };
 
@@ -977,6 +1010,7 @@ export type SocialPostUpdateRequest = {
         bluesky?: BlueskyPlatformOptions;
         discord?: DiscordPlatformOptions;
         _thumbnail?: VideoCoverOptions;
+        pinterest?: PinterestPlatformOptions;
         instagram?: InstagramPlatformOptions;
         tiktok?: TikTokPlatformOptions;
         community?: CommunityPlatformOptions;
@@ -984,9 +1018,9 @@ export type SocialPostUpdateRequest = {
     };
     content?: string;
     /**
-     * Target platforms. Use `twitter` for X and `gmb` for Google Business. `telegram` posts via the workspace's connected bot (created with @BotFather); `discord` posts via the connected server webhook. Both are connected in the dashboard's Social Accounts page.
+     * Target platforms. Use `twitter` for X and `gmb` for Google Business. `telegram` posts via the workspace's connected bot (created with @BotFather); `discord` posts via the connected server webhook. Both are connected in the dashboard's Social Accounts page. A Pinterest post needs `platform_options.pinterest.board_id`. Any other name is refused with VALIDATION_ERROR and nothing is posted.
      */
-    platforms?: Array<'facebook' | 'instagram' | 'twitter' | 'linkedin' | 'youtube' | 'tiktok' | 'gmb' | 'threads' | 'bluesky' | 'tumblr' | 'telegram' | 'discord' | 'community'>;
+    platforms?: Array<'facebook' | 'instagram' | 'twitter' | 'linkedin' | 'youtube' | 'tiktok' | 'gmb' | 'threads' | 'bluesky' | 'tumblr' | 'telegram' | 'discord' | 'pinterest' | 'community'>;
     /**
      * Replaces the accounts the post goes to.
      */
@@ -11379,6 +11413,7 @@ export type BulkSchedulePostsData = {
                 bluesky?: BlueskyPlatformOptions;
                 discord?: DiscordPlatformOptions;
                 _thumbnail?: VideoCoverOptions;
+                pinterest?: PinterestPlatformOptions;
                 instagram?: InstagramPlatformOptions;
                 tiktok?: TikTokPlatformOptions;
                 community?: CommunityPlatformOptions;
@@ -11488,6 +11523,7 @@ export type ValidateBulkBatchData = {
                 bluesky?: BlueskyPlatformOptions;
                 discord?: DiscordPlatformOptions;
                 _thumbnail?: VideoCoverOptions;
+                pinterest?: PinterestPlatformOptions;
                 instagram?: InstagramPlatformOptions;
                 tiktok?: TikTokPlatformOptions;
                 community?: CommunityPlatformOptions;
