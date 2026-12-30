@@ -19400,6 +19400,10 @@ export type CreateAdCampaignData = {
             [key: string]: unknown;
         };
         /**
+         * `off` turns off every Meta creative enhancement we know: Meta then does not change your image, video or texts, add music or comments, show catalog products or change the format. Meta with a `page_id` only. When not sent, Meta decides. If Meta does not accept one of the switches, the ad is still made and `warnings` names it. Check it with `creative_enhancements` in `GET /ads/ads/{id}`. Needs no extra Meta permission.
+         */
+        creative_enhancements?: 'off';
+        /**
          * Meta only. `campaign` puts the budget on the campaign (Advantage campaign budget); by default it is on the ad set.
          */
         budget_level?: 'campaign' | 'ad_sets';
@@ -20426,6 +20430,10 @@ export type CreateAdSetAdsData = {
             url: string;
         }>;
         /**
+         * `off` turns off every Meta creative enhancement we know: Meta then does not change your image, video or texts, add music or comments, show catalog products or change the format. For all ads of this call. When not sent, the ad account's Bulk launch settings apply. If Meta does not accept one of the switches, the ad is still made and `message` in `GET /ads/launches/{id}` names it.
+         */
+        creative_enhancements?: 'off';
+        /**
          * The short address shown on the ad instead of the link, such as `example.com/spring` (at most 100 characters, one line). For all ads of this call; Meta asks that it match the page the ad opens. Video ads without a story version show none: a call with only such ads is refused, and a mix says so in `warnings`.
          */
         display_link?: string;
@@ -20955,6 +20963,14 @@ export type GetAdResponses = {
                 url?: string;
             }> | null;
             /**
+             * Meta: what Meta may change on this ad by itself. `state` is `off` (nothing is on), `on` (at least one is) or `meta_decides` (nothing was set). Null when Meta did not show it.
+             */
+            creative_enhancements?: {
+                state?: 'off' | 'on' | 'meta_decides';
+                on?: Array<string>;
+                off?: Array<string>;
+            } | null;
+            /**
              * Meta: the short address shown on the ad, in the shape PATCH takes. Empty: none set, so Meta shows the bare domain. Null when Meta did not show it.
              */
             display_link?: string | null;
@@ -21022,6 +21038,10 @@ export type UpdateAdData = {
             label: string;
             url: string;
         }>;
+        /**
+         * `off` turns off every Meta creative enhancement we know: Meta then does not change your image, video or texts, add music or comments, show catalog products or change the format. Leave it out to keep the ad's own. It can be sent alone. Sitelinks stay.
+         */
+        creative_enhancements?: 'off';
         /**
          * Replaces the short address shown on the ad, such as `example.com/spring` (at most 100 characters, one line); an empty string removes it; leave it out to keep it. When `destination_url` moves to another site, the old one is dropped unless you send a new one. Video ads without a story version show none.
          */
